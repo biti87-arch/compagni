@@ -1,5 +1,5 @@
 {
- "_nota": "Classi e archetipi che forniscono un compagno naturale o una cavalcatura speciale (Vol. 2 - Classi 2.5.1). livello: scarto rispetto al livello di classe; pienoDal: da quel livello di classe lo scarto vale 0. ammessi: filtri sul Bestiario (vedi motore). note: testi mostrati sulla scheda dal livello di classe indicato.",
+ "_nota": "Classi e archetipi che forniscono un compagno naturale o una cavalcatura speciale (Vol. 2 - Classi 2.5.16; le prime 29 dalla 2.5.1, ricontrollate sulla 2.5.16). livello: scarto rispetto al livello di classe; pienoDal: da quel livello di classe lo scarto vale 0. ammessi: filtri sul Bestiario (vedi motore). note: testi mostrati sulla scheda dal livello di classe indicato.",
  "ordinanza": ["Cammello, Dromedario", "Cane", "Cavallo, Zebra", "Delfino", "Pony"],
  "fonti": [
   {"id": "druido", "classe": "Druido", "nome": "Druido", "tipo": "compagno", "dal": 1, "scarto": 0,
@@ -122,6 +122,15 @@
             {"liv": 1, "testo": "Preda: padrone e cavalcatura hanno +1 ai tiri per colpire e ai danni contro la preda (+1 ogni 4 livelli oltre il 1°)."},
             {"liv": 3, "testo": "Ottiene il potere ki Cavalcatura ki."}]},
   {"id": "cavaliere_errante", "classe": "Nobile", "nome": "Nobile — Cavaliere errante", "tipo": "cavalcatura", "dal": 7, "scarto": 0, "noCondividere": true, "bonusCar": {"For": 2, "Cos": 2},
-   "ammessi": {"tipi": ["domestico"], "cavalcabile": true}}
+   "ammessi": {"tipi": ["domestico"], "cavalcabile": true}},
+  {"id": "oracolo_luna", "classe": "Oracolo", "nome": "Oracolo — Mistero della Luna: Compagno primordiale", "tipo": "compagno", "dal": 1, "scarto": 0,
+   "ammessi": {"nomi": ["Orso, Orso polare", "Orso nero, Panda", "Orso grizzly", "Cinghiale", "Coccodrillo", "Squalo", "Felino grande", "Cane di grossa taglia, Lupo, Iena"]},
+   "note": [{"liv": 1, "testo": "Rivelazione Compagno primordiale: un fedele animale della notte a scelta fra orso, cinghiale, coccodrillo, squalo, tigre (felino grande) o lupo; il livello da oracolo vale come livello da druido."}]},
+  {"id": "oracolo_natura", "classe": "Oracolo", "nome": "Oracolo — Mistero della Natura: Legame con la cavalcatura", "tipo": "cavalcatura", "dal": 1, "scarto": 0,
+   "ammessi": {"nomi": ["Cammello, Dromedario", "Cavallo, Zebra", "Pony", "Cane di grossa taglia, Lupo, Iena", "Cinghiale", "Cane"], "cavalcabile": true},
+   "note": [{"liv": 1, "testo": "Rivelazione Legame con la cavalcatura: un oracolo Medio sceglie cammello o cavallo; uno Piccolo pony o lupo, e dal 4° livello anche cinghiale o cane. Il livello da oracolo vale come livello da druido."}, {"liv": 1, "testo": "La cavalcatura ha Intelligenza almeno 6."}]},
+  {"id": "maestro_segugi", "classe": "Purificatore", "nome": "Purificatore — Maestro dei segugi", "tipo": "compagno", "dal": 1, "scarto": 0,
+   "ammessi": {"nomi": ["Cane", "Cane di grossa taglia, Lupo, Iena", "Felino grande"]},
+   "note": [{"liv": 1, "testo": "Segugio fedele: cane (segugio o mastino), lupo o felino di taglia Media; il livello da purificatore vale come livello da druido. Il segugio condivide con il padrone un legame empatico."}]}
  ]
 }
