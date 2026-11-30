@@ -1,7 +1,8 @@
 """Estrae le schede del Bestiario dei compagni naturali in sorgenti/bestiario.json.
 
 Uso: python3 sorgenti/parse_bestiario.py [percorso_docx_o_pdf]
-Fonte: il .docx del Bestiario in sorgenti/docx/ (dalla v2.5.1); il PDF resta leggibile
+Fonte: il .docx del Bestiario in sorgenti/docx/ (dalla v2.5.1; dalla v2.6 anche cavalcature mostruose
+e melme, con «Disponibile dal», «Requisiti aggiuntivi» e «Padronanza»); il PDF resta leggibile
 (sorgenti/pdf/, v2.5). La rarità si legge dal colore del nome
 (verde = comune, blu = non comune, arancio = raro).
 Gli errori noti del manuale si correggono in correzioni.json, non nel codice."""
@@ -15,7 +16,10 @@ RARITA = {0x00B050: 'comune', 0x0070C0: 'non comune', 0xC45911: 'raro'}
 TIPI = {'acquatico', 'aracnide', 'canide', 'cervide', 'dinosauro', 'domestico', 'felino',
         'fungo', 'lucertoloide', 'pesce', 'primate', 'serpente', 'suino', 'urside'}
 SEZIONI = {'Elenco dei compagni animali': 'animale', 'Elenco dei compagni parassiti': 'parassita',
-           'Elenco dei compagni vegetali': 'vegetale'}
+           'Elenco dei compagni vegetali': 'vegetale', 'Elenco delle cavalcature mostruose': 'bestia magica',
+           'Elenco delle melme': 'melma'}
+TALENTO = {'bestia magica': 'cavalcatura_mostruosa', 'melma': 'compagno_melma'}
+ORDINE = ['animale', 'parassita', 'vegetale', 'bestia magica', 'melma']
 TAGLIE = ['piccolissima', 'minuta', 'minuscola', 'piccola', 'media', 'grande', 'enorme', 'mastodontica', 'colossale']
 CAR = [('For', 'Forza'), ('Des', 'Destrezza'), ('Cos', 'Costituzione'), ('Int', 'Int(?:elligenza)?'), ('Sag', 'Sag(?:gezza)?'), ('Car', 'Car(?:isma)?')]
 
@@ -101,11 +105,13 @@ def attacchi(s):
 def velocita(parti):
     v = {}
     for p in parti:
-        for m in re.finditer(r'(Velocità di |Velocità |)(Nuotare|Scalare|Scavare|Volare|Propulsione|)\s*(\d+(?:,\d+)?) m(?: \((\w+)\))?', p):
+        for m in re.finditer(r'(Velocità di |Velocità |)(Nuotare|Scalare|Scavare|Volare|Propulsione|)\s*(\d+(?:,\d+)?) m(?: \((?:manovrabilità )?(\w+)(?:; ([^)]*))?\))?', p):
             tipo = (m.group(2) or 'terra').lower()
             v[tipo] = float(m.group(3).replace(',', '.'))
             if m.group(4):
                 v['manovrabilita'] = m.group(4)
+            if m.group(5):   # v2.6: «(manovrabilità media; non può trasportare un cavaliere in volo)»
+                v['nota'] = m.group(5)
     return v
 
 
@@ -143,7 +149,7 @@ def main():
     schede, sezione, cur = [], None, None
     for txt, size, col, bold in L:
         if txt in SEZIONI:
-            sezione = SEZIONI[txt]; continue
+            sezione = SEZIONI[txt]; cur = None; continue
         if sezione is None:
             continue
         if 12.5 <= size < 17 and col in RARITA:   # nome della creatura: 14 pt nel PDF v2.5, 13 pt nel .docx v2.5.1
@@ -172,6 +178,14 @@ def main():
         # ricompone le righe: campi, voci con asterisco e continuazioni
         campi, speciali_base, speciali_av, fase, ultimo = {}, [], [], 'base', None
         for r in s['righe']:
+            m = re.match(r'^(Disponibile dal|Requisiti aggiuntivi|Padronanza \((\d+)° livello\))\s*:\s*(.*)$', r)
+            if m:
+                if m.group(2):
+                    campi['padronanza'] = {'livello': int(m.group(2)), 'testo': m.group(3).strip()}
+                    ultimo = None
+                else:
+                    campi[m.group(1)] = m.group(3).strip(); ultimo = ('campo', m.group(1))
+                continue
             m = re.match(r'^(Habitat|Statistiche iniziali|Sensi|Caratteristiche|Avanzamento al (\d+)° livello)\s*:\s*(.*)$', r)
             if m:
                 chiave = 'avanzamento' if m.group(1).startswith('Avanzamento') else m.group(1)
@@ -206,6 +220,11 @@ def main():
             'sensi': campi.get('Sensi', '').strip().rstrip('.'),
             'car': car, 'speciali': speciali_base, 'avanzamento': av,
         })
+        if s['categoria'] in TALENTO:
+            d = re.match(r'(\d+)', campi.get('Disponibile dal', ''))
+            out[-1].update({'talento': TALENTO[s['categoria']], 'disponibile': int(d.group(1)) if d else None,
+                            'requisitiAgg': campi.get('Requisiti aggiuntivi', '').strip().rstrip('.') or None,
+                            'padronanza': campi.get('padronanza')})
 
     corr = os.path.join(R, 'correzioni.json')
     if os.path.exists(corr):
@@ -240,7 +259,7 @@ def main():
             slug = '%s_%d' % (base, i); i += 1
         visti.add(slug)
         voce['id'] = slug
-    out.sort(key=lambda v: (['animale', 'parassita', 'vegetale'].index(v['categoria']), v['nome'].lower()))
+    out.sort(key=lambda v: (ORDINE.index(v['categoria']), v['nome'].lower()))
     json.dump(out, open(os.path.join(R, 'bestiario.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     print('schede:', len(out))
 

@@ -1,5 +1,5 @@
 {
- "fonte": "Vol. 5 - Libro dei Talenti 3.0.1",
+ "fonte": "Vol. 5 - Libro dei Talenti 3.0.2",
  "selvatici": [
   {
    "id": "addestramento_nelle_bardature_medie",
@@ -261,7 +261,338 @@
    "requisiti": "Privilegio di classe che fornisce un compagno naturale.",
    "testo": "Si sceglie un ambiente tra Foreste, Jungle, Montagne, Pianure, Paludi e acquitrini, Acque (mari, fiumi, laghi e zone costiere), Ambienti sotterranei e Ambienti urbani, corrispondenti agli habitat indicati nelle schede del Bestiario dei compagni naturali. Quando si cerca in natura un compagno naturale all’interno dell’ambiente scelto, la probabilità di trovarlo è aumentata del 10%. Inoltre, i compagni trovati in natura all’interno dell’ambiente scelto ottengono bonus +1 ai Tiri Salvezza.",
    "normale": "",
-   "speciale": "Un personaggio che scelga questo talento non può scegliere il talento Richiamo naturale."
+   "speciale": "Un personaggio che scelga questo talento non può scegliere il talento Richiamo naturale.",
+   "gruppo": "cc"
+  },
+  {
+   "id": "bestia_prepotente",
+   "nome": "Bestia prepotente",
+   "tipo": "",
+   "descrizione": "Assaporare il sangue e la carne dei vivi rende più aggressivi e brutali.",
+   "requisiti": "Intimidire 4 gradi; Privilegio di classe compagno naturale o cavalcatura speciale.",
+   "testo": "Il compagno naturale o la cavalcatura speciale può, come azione di movimento, tentare di demoralizzare un avversario usando Intimidire nello stesso round in cui lo danneggia con un attacco naturale.",
+   "normale": "I compagni naturali e le cavalcature speciali con punteggio di Intelligenza pari o inferiore a 2 scelgono i talenti tra quelli che sono in grado fisicamente di usare; i Talenti selvatici sono pensati apposta per loro.",
+   "speciale": "Il compagno naturale può selezionare Maestria intimorente e Spezzare le difese se ne soddisfa i prerequisiti. Questo talento non permette al compagno naturale di usare Intimidire per rendere un bersaglio amichevole o per farsi aiutare da lui.",
+   "gruppo": "cc"
+  },
+  {
+   "id": "bestia_totemica",
+   "nome": "Bestia totemica",
+   "tipo": "",
+   "descrizione": "Il proprio compagno naturale si lega spiritualmente a un animale totemico che ha un significato spirituale per sé o per la propria origine.",
+   "requisiti": "Saggezza 13; Privilegio di classe compagno naturale.",
+   "testo": "Si sceglie un aspetto animale tra quelli dell’elenco di Aspetto animale del custode del serraglio (Falco, Gatto, Ghepardo, Lince, Lupo, Orso, Pipistrello, Rospo, Scimmia, Serpente, Topo, Toro). Il compagno naturale ha un colore del manto che richiama quell’aspetto: un orso potrebbe avere una macchia scura a forma di pipistrello, un falco inconsuete striature feline nelle piume. Il compagno ottiene i benefici dell’aspetto animale scelto, usando i propri Dadi Vita al posto del livello da custode del serraglio ai fini di questa capacità. Questo bonus non si cumula se il compagno è già sotto l’effetto dello stesso aspetto animale grazie al privilegio di classe vero e proprio. Ad esempio, un compagno naturale con Bestia totemica (serpente) sotto l’effetto dell’aspetto del serpente conferito dal suo padrone otterrebbe i benefici di quell’aspetto una sola volta, senza cumularli.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "capo_eroico",
+   "nome": "Capo eroico",
+   "tipo": "combattimento",
+   "descrizione": "Si spicca per capacità sopra i propri compagni, siano essi una squadra o un esercito.",
+   "requisiti": "Carisma 13; Un talento di combattimento qualsiasi; Capacità di ottenere un compagno naturale, un famiglio o una cavalcatura speciale.",
+   "testo": "Il proprio compagno naturale, famiglio o cavalcatura speciale non conta come minaccia nei confronti dell’avversario ai fini dei talenti che richiedono di essere l’unico personaggio a minacciare un bersaglio. Gli alleati con Dadi Vita pari o inferiori alla metà dei propri non contano come minaccia ai fini di tali talenti.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "cavalcabestie",
+   "nome": "Cavalcabestie",
+   "tipo": "",
+   "descrizione": "Un mezzorco non sceglie un cavallo se può scegliere qualcosa che morde.",
+   "requisiti": "Mezzorco; Privilegio di classe compagno naturale o cavalcatura speciale; Personaggio di 7° livello.",
+   "testo": "Il proprio compagno naturale o la propria cavalcatura speciale può essere scelto tra le creature del Bestiario dei compagni naturali anche se di un tipo non ammesso dalla classe (per esempio Orso grizzly, Lupo crudele, Coccodrillo, Rinoceronte, a discrezione del DM), che contano come appartenenti alla categoria appropriata.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "cavalcatura_mostruosa",
+   "nome": "Cavalcatura mostruosa",
+   "tipo": "",
+   "descrizione": "Si è appreso come domare e cavalcare bestie esotiche.",
+   "requisiti": "Conoscenze (natura) 4 gradi; Cavalcare 4 gradi; Compagno naturale o cavalcatura speciale di livello effettivo 4° o superiore (anche tramite Legame divino, Destriero divino).",
+   "testo": "Si può scegliere una bestia esotica dalla tabella delle cavalcature mostruose come compagno naturale o cavalcatura speciale. Si ottiene e avanza questa creatura come cavalcatura o compagno naturale in base al privilegio di classe utilizzato come prerequisito per questo talento. Si può anche congedare la creatura come indicato dal proprio privilegio di classe. Si devono soddisfare prerequisiti addizionali per scegliere una creatura con un punteggio di Intelligenza superiore a 3, come descritto nella voce di ciascuna creatura. Le schede complete sono nel Bestiario dei compagni naturali (Elenco delle cavalcature mostruose); con questo talento sono ammesse in deroga alle restrizioni di tipo del privilegio. Fino al 17° livello del personaggio la velocità di Volare della creatura non supera 1 m da terra.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "cavaliere_di_lupi",
+   "nome": "Cavaliere di lupi",
+   "tipo": "",
+   "descrizione": "Altri si tengano pure i loro cavalli: si sa che i lupi sono cavalcature migliori.",
+   "requisiti": "Cavalcatura ridotta o livello effettivo 7° della cavalcatura speciale; Conoscenze (natura) 1 grado; Privilegio di classe cavalcatura speciale, Destriero divino o Destriero sacrilego.",
+   "testo": "Si può scegliere un Lupo (Bestiario dei compagni naturali) come cavalcatura speciale, anche se non rientra nei tipi ammessi dal privilegio di classe cavalcatura speciale, dal Destriero divino o dal Destriero sacrilego. Inoltre, Conoscenze (natura) è sempre un’abilità di classe per il personaggio.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "cavallo_addestrato_dalle_tribu",
+   "nome": "Cavallo addestrato dalle tribù",
+   "tipo": "",
+   "descrizione": "Questo cavallo ha ricevuto un addestramento tribale. È meglio addestrato ed è più fedele al suo cavaliere rispetto alla maggior parte delle cavalcature.",
+   "requisiti": "Cavallo.",
+   "testo": "Questo cavallo è addestrato al combattimento in sella: non fugge dal pericolo, non si rifiuta di entrare in luoghi chiusi o spaventosi e chi lo cavalca supera automaticamente le prove di Cavalcare per «Guidare con le ginocchia» ed «Entrare in combattimento con cavalcatura addestrata».",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "compagno_celestiale",
+   "nome": "Compagno celestiale",
+   "tipo": "",
+   "descrizione": "Piuttosto che un animale, un vegetale o un parassita, il proprio compagno è una creatura celestiale.",
+   "requisiti": "Aasimar; Privilegio di classe che fornisce un compagno naturale o una cavalcatura speciale.",
+   "testo": "Il compagno naturale o la cavalcatura speciale diventa una bestia magica e ottiene Scurovisione 18 m e resistenza 5 ad acido, freddo ed elettricità; con 5 o più Dadi Vita la resistenza sale a 10 e ottiene RD 5/male; con 11 o più Dadi Vita la resistenza sale a 15 e la RD a 10/male.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "compagno_evoluto",
+   "nome": "Compagno evoluto",
+   "tipo": "",
+   "descrizione": "Il proprio compagno naturale possiede qualità uniche.",
+   "requisiti": "Carisma 13; Privilegio di classe compagno naturale.",
+   "testo": "Quando si seleziona questo talento, si sceglie un’evoluzione da 1 punto, diversa da Balzare, Cavalcatura o Portata, disponibile per l’eidolon di un convocatore. Il proprio compagno naturale guadagna questa evoluzione. Il compagno naturale deve conformarsi a qualsiasi limitazione imposta dall’evoluzione. Per esempio, un compagno naturale non può ottenere un’evoluzione che richieda una forma base o una taglia diverse dalle proprie. Se si ottiene un nuovo compagno naturale, il precedente perde questa evoluzione, e si può selezionare una nuova evoluzione da 1 punto per il nuovo.",
+   "normale": "",
+   "speciale": "Si può acquisire questo talento più volte. Ogni volta che si acquisisce il talento, si applica una nuova evoluzione da 1 punto addizionale al proprio compagno naturale.",
+   "gruppo": "cc"
+  },
+  {
+   "id": "compagno_melma",
+   "nome": "Compagno melma",
+   "tipo": "",
+   "descrizione": "La propria conoscenza delle melme è cresciuta al punto che ci si può legare a uno di loro come a un compagno.",
+   "requisiti": "Sussurratore di melme; Privilegio di classe compagno naturale; Empatia selvatica.",
+   "testo": "Si aggiungono le seguenti melme (schede nel Bestiario dei compagni naturali, Elenco delle melme) alla lista di possibili compagni naturali, al livello effettivo indicato: 7° cubo gelatinoso, melma grigia; 10° gelatina ocra; 13° protoplasma nero. Essendo senza mente, il compagno melma esegue solo ordini semplici: attaccare, venire, difendere e restare (privilegio Legame).",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "compagno_parassita",
+   "nome": "Compagno parassita",
+   "tipo": "",
+   "descrizione": "La propria conoscenza degli insetti è cresciuta al punto da poter legare con uno di essi come compagno.",
+   "requisiti": "Amico dei parassiti; Privilegio di classe che fornisce un compagno naturale; Empatia selvatica.",
+   "testo": "Si può scegliere come compagno naturale un parassita del Bestiario dei compagni naturali (scarabeo gigante, formica gigante, mantide gigante, ragno gigante, scolopendra gigante e simili), anche se il privilegio che fornisce il compagno non ammette i parassiti. Il compagno usa il livello effettivo concesso dal privilegio e deve rispettare le altre restrizioni indicate nella sua scheda.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "compagno_vampirico",
+   "nome": "Compagno vampirico",
+   "tipo": "",
+   "descrizione": "Come l’esistenza non morta del personaggio fa il verso alla natura, così la sua creatura contorta riflette la natura viscida del vampirismo.",
+   "requisiti": "Dhampir; Allineamento non buono; 10° livello in una classe che concede un famiglio o un compagno naturale.",
+   "testo": "Il tipo del compagno naturale o del famiglio cambia in «non morto». La creatura ottiene cura rapida 5.",
+   "normale": "",
+   "speciale": "Se il compagno naturale o il famiglio muore, è congedato o perduto, si possono applicare gli effetti di questo talento alla creatura sostitutiva. Se il personaggio muore, la creatura mantiene il tipo non morto ma perde tutte le altre capacità speciali date da questo talento. Se si possiede più di un compagno naturale o famiglio, se ne sceglie uno quando si prende questo talento e gli effetti si applicano a quella creatura. Si può prendere questo talento più volte. Ogni volta si applica a un diverso compagno naturale o famiglio.",
+   "gruppo": "cc"
+  },
+  {
+   "id": "consegna_speciale",
+   "nome": "Consegna speciale",
+   "tipo": "squadra",
+   "descrizione": "Il proprio compagno può portare gli incantesimi ai loro bersagli.",
+   "requisiti": "Intesa perfetta; Incantesimi condivisi; Capacità di trasmettere incantesimi a contatto tramite un famiglio; Livello dell’incantatore 3°.",
+   "testo": "Ogni volta che si è a contatto con un alleato che possiede il talento Intesa perfetta e si lancia un incantesimo a contatto, si può designare l’alleato come «consegnatore», come per la capacità del famiglio Trasmettere incantesimi a contatto.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "durata_condivisa",
+   "nome": "Durata condivisa",
+   "tipo": "squadra",
+   "descrizione": "Si divide la durata di un incantesimo su di sé con la propria creatura compagna.",
+   "requisiti": "Capacità di ottenere un compagno naturale, un famiglio o una cavalcatura speciale.",
+   "testo": "Quando si è adiacenti alla propria creatura compagna (o si condivide la sua casella) e questa possiede il talento, si può lanciare un incantesimo su se stessi e dividere la durata in parti uguali tra sé e la creatura. Si può usare il talento solo con incantesimi di durata pari ad almeno 2 round. Ad esempio, si potrebbe lanciare Forza del toro su se stessi e, invece di una durata di 1 minuto per livello solo su di sé, l’incantesimo dura 5 round per livello su di sé e 5 round per livello sulla creatura compagna. Una volta lanciato l’incantesimo, il personaggio e la creatura compagna possono allontanarsi senza far terminare l’effetto.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "falconeria",
+   "nome": "Falconeria",
+   "tipo": "",
+   "descrizione": "Si conoscono le antiche arti dell’addestramento dei rapaci.",
+   "requisiti": "Carisma 13; Privilegio di classe compagno naturale.",
+   "testo": "Se si possiede come compagno naturale un Uccello rapace gigante (diurno o notturno), questo ottiene uno dei seguenti bonus, scelto nel momento in cui si ottiene il compagno: bonus di schivare +1 alla CA, bonus morale +1 a tutti i tiri per colpire o bonus morale +2 a tutti i Tiri Salvezza su Volontà.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "famiglio_evoluto",
+   "nome": "Famiglio evoluto",
+   "tipo": "",
+   "descrizione": "Il proprio famiglio è diverso dagli altri della sua specie.",
+   "requisiti": "Intelligenza 13; Carisma 13; Privilegio di classe famiglio.",
+   "testo": "Si seleziona un’evoluzione dalla lista da 1 punto evoluzione disponibile per l’eidolon di un convocatore. Il proprio famiglio ottiene questa evoluzione. Il famiglio deve soddisfare tutte le limitazioni dell’evoluzione. Per esempio, nessun famiglio può beneficiare dell’evoluzione Cavalcatura e solo i famigli con un attacco naturale con portata di almeno 3 m possono prendere l’evoluzione Trascinare. Se si ottiene un nuovo famiglio, il vecchio perde tutte le evoluzioni ed è possibile selezionare una nuova evoluzione da 1 punto per il nuovo famiglio.",
+   "normale": "",
+   "speciale": "Si può acquistare questo talento più volte. I suoi effetti si cumulano, concedendo ogni volta una nuova evoluzione da 1 punto.",
+   "gruppo": "cc"
+  },
+  {
+   "id": "famiglio_senza_restrizioni",
+   "nome": "Famiglio senza restrizioni",
+   "tipo": "",
+   "descrizione": "Si possono incanalare gli incantesimi a contatto attraverso il proprio famiglio senza dover essere adiacenti.",
+   "requisiti": "Incantatore di 5° livello; Capacità di acquisire un famiglio.",
+   "testo": "Una volta al giorno, si può lanciare un incantesimo a contatto senza essere in contatto con il proprio famiglio, e designare quest’ultimo come «portatore». Non è necessario avere una linea di visuale con il proprio famiglio per usare questa capacità, ma bisogna trovarsi entro 9 m da esso quando si lancia l’incantesimo e, se non è possibile vedere o sentire il proprio famiglio, si deve almeno essere in grado di parlargli.",
+   "normale": "Il personaggio e il proprio famiglio devono essere in contatto quando un incantesimo viene lanciato, affinché quest’ultimo possa scaricare l’incantesimo.",
+   "speciale": "Si può acquisire questo talento più volte. Ogni volta che si acquisisce il talento, si ottiene un uso addizionale del talento e l’effettiva distanza dal proprio famiglio viene incrementata di 3 m.",
+   "gruppo": "cc"
+  },
+  {
+   "id": "fiancheggiare_in_branco",
+   "nome": "Fiancheggiare in branco",
+   "tipo": "combattimento, squadra",
+   "descrizione": "Con il proprio compagno naturale si è esperti nel combattere assieme contro gli avversari.",
+   "requisiti": "Intelligenza 13; Maestria in combattimento; Capacità di acquisire un compagno naturale.",
+   "testo": "Se il personaggio e il suo compagno naturale hanno entrambi questo talento, quando il compagno è adiacente al personaggio o condivide la stessa casella, e minacciano il medesimo avversario, entrambi vengono considerati come se lo fiancheggiassero, indipendentemente dalla loro effettiva posizione.",
+   "normale": "È necessario trovarsi sul lato opposto rispetto a un alleato per fiancheggiare un avversario.",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "guarigione_condivisa",
+   "nome": "Guarigione condivisa",
+   "tipo": "squadra",
+   "descrizione": "Il legame con la propria creatura compagna permette di condividere con essa qualsiasi magia curativa che venga lanciata su di sé.",
+   "requisiti": "Capacità di acquisire una cavalcatura speciale, un compagno naturale o un famiglio.",
+   "testo": "Se il personaggio e la sua creatura compagna hanno entrambi questo talento, quando la creatura compagna è adiacente al personaggio o condivide la stessa casella, e si ricevono i benefici di un incantesimo cura (derivante da se stessi o da altre fonti), si possono suddividere equamente i Punti Ferita guariti tra sé e la propria creatura compagna.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "legame_del_cacciatore_migliorato",
+   "nome": "Legame del cacciatore migliorato",
+   "tipo": "combattimento",
+   "descrizione": "Si approfondisce il legame con i propri alleati, concedendo loro bonus più elevati.",
+   "requisiti": "Privilegio di classe Legame del cacciatore (opzione Gruppo); Ranger di 9° livello.",
+   "testo": "Quando si attiva Legame del cacciatore con l’opzione Gruppo, gli alleati entro 9 m ottengono il pieno bonus di nemico prescelto del ranger contro ognuno dei suoi nemici prescelti, anziché la metà.",
+   "normale": "Gli alleati ricevono la metà del bonus di nemico prescelto del ranger.",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "legame_magico_a_distanza",
+   "nome": "Legame magico a distanza",
+   "tipo": "",
+   "descrizione": "Si possono condividere incantesimi e consegnare incantesimi a contatto alla propria creatura compagna anche a grande distanza.",
+   "requisiti": "Incantesimi ingranditi o Incantesimi con portata; Famiglio o altra creatura alleata con la capacità Condividere incantesimi.",
+   "testo": "La gittata della capacità Condividere incantesimi della creatura alleata aumenta fino al raggio d’azione vicino (7,5 m + 1,5 m ogni 2 livelli), purché si abbia linea di effetto verso la creatura quando si lancia l’incantesimo condiviso. Se la creatura alleata possiede la capacità di consegnare incantesimi a contatto, quando si lancia un incantesimo a contatto si può designarla come origine dell’incantesimo finché ci si trova entro il raggio d’azione vicino da essa. La creatura deve comunque consegnare l’incantesimo a contatto alla distanza di contatto.",
+   "normale": "Per condividere incantesimi con il proprio famiglio o per designarlo come consegnatore di incantesimi a contatto si deve essergli adiacenti.",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "padronanza_della_cavalcatura_mostruosa",
+   "nome": "Padronanza della cavalcatura mostruosa",
+   "tipo": "",
+   "descrizione": "La propria cavalcatura mostruosa ha sviluppato una capacità che solitamente possiederebbe solo una sua controparte selvaggia.",
+   "requisiti": "Cavalcatura mostruosa; Livello effettivo del compagno naturale o della cavalcatura speciale pari o superiore a quello indicato nella voce «Padronanza» della propria cavalcatura.",
+   "testo": "La propria cavalcatura mostruosa ottiene le capacità e i bonus elencati nella colonna «Padronanza» della tabella di Cavalcatura mostruosa. Il livello effettivo della cavalcatura deve essere almeno quello indicato perché possa usare queste capacità; se si libera una cavalcatura e se ne ottiene una nuova di un tipo differente, si conserva il talento ma il livello effettivo potrebbe non essere sufficiente per far sì che la nuova cavalcatura guadagni i suoi benefici di «Padronanza».",
+   "normale": "",
+   "speciale": "Fino al 17° livello del personaggio la velocità di Volare della cavalcatura non supera 1 m da terra. Normale: Una cavalcatura mostruosa non è capace di usare le sue capacità di «Padronanza» a prescindere dal suo avanzamento.",
+   "gruppo": "cc"
+  },
+  {
+   "id": "preda_condivisa",
+   "nome": "Preda condivisa",
+   "tipo": "combattimento",
+   "descrizione": "Lavorando insieme, il personaggio e i suoi compagni sono abili nell’abbattere bersagli particolari.",
+   "requisiti": "Privilegio di classe Legame del cacciatore; Privilegio di classe Preda.",
+   "testo": "Gli alleati che condividono i bonus di nemico prescelto di Legame del cacciatore ottengono un ulteriore beneficio contro una creatura designata come propria Preda: bonus di intuizione +1 ai tiri per colpire contro la Preda. Se si ha Legame del cacciatore con un compagno naturale, il compagno ottiene tutti i benefici del privilegio Preda quando si designa una preda.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "signore_della_caccia",
+   "nome": "Signore della Caccia",
+   "tipo": "",
+   "descrizione": "Si è esperti addestratori di cavalli, segugi, falconi o felini da caccia.",
+   "requisiti": "Conoscenze (natura) 1 grado; Privilegio di classe cavalcatura speciale, compagno naturale o Destriero divino; Umano.",
+   "testo": "Se si possiede il privilegio di classe compagno naturale, scegliere uno dei seguenti tipi di compagno naturale su cui questo talento ha effetto: Cane, Cavallo, Felino piccolo o Uccello rapace gigante. Se si possiede il privilegio di classe cavalcatura speciale o Destriero divino, questo talento si applica sempre ai cavalli. Si ottiene bonus +2 alle prove di Conoscenze (natura) riguardanti creature di quel tipo di animale; se si cavalca la propria cavalcatura speciale, il bonus +2 si applica anche alle prove di Cavalcare effettuate in sella ad essa. Inoltre, il livello effettivo del proprio compagno naturale o della propria cavalcatura speciale è superiore di 1, finché è un animale del tipo prescelto.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "spirito_animale",
+   "nome": "Spirito animale",
+   "tipo": "",
+   "descrizione": "Il proprio stretto legame con un animale permette di ignorare la magia nociva che non è in grado di influenzare il proprio lato selvaggio.",
+   "requisiti": "Privilegio di classe cavalcatura speciale o compagno naturale.",
+   "testo": "Si può scegliere di non permettere a incantesimi di avere effetto su di sé a meno che questi non siano in grado di influenzare sia il proprio tipo di creatura originale che quello della creatura compagna.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "spugna_magica",
+   "nome": "Spugna magica",
+   "tipo": "",
+   "descrizione": "Il legame con il proprio padrone incantatore rende il compagno più sensibile agli effetti magici benefici.",
+   "requisiti": "Compagno naturale o famiglio; Capacità Condividere incantesimi.",
+   "testo": "Ogni volta che il padrone lancia sul compagno un incantesimo con raggio d’azione Personale (bersaglio «sé stessi») tramite Condividere incantesimi, la durata dell’incantesimo è raddoppiata come se fosse modificata dal talento Incantesimi estesi. Questo non influisce sugli incantesimi con durata a concentrazione, istantanea o permanente, né su quelli già modificati da Incantesimi estesi.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "stile_del_cacciatore_in_coppia",
+   "nome": "Stile del cacciatore in coppia",
+   "tipo": "combattimento, squadra, stile",
+   "descrizione": "Si combatte con il proprio compagno naturale per colpire in modo coordinato i nemici.",
+   "requisiti": "Carisma 13; Avere o essere un compagno naturale.",
+   "testo": "Una volta per round, mentre si usa questo stile, quando un alleato con questo talento colpisce con un attacco in mischia un bersaglio che entrambi minacciate, si ottiene bonus +2 agli attacchi di opportunità effettuati contro quel bersaglio per 1 round. I nemici che provocano attacchi di opportunità da parte dell’alleato provocano un attacco di opportunità anche dal personaggio finché questi li minaccia (anche se la situazione o una capacità normalmente gli negherebbero l’attacco di opportunità).",
+   "normale": "",
+   "speciale": "I compagni naturali con punteggio di Intelligenza 1, 2 o 3 possono prendere questo talento.",
+   "gruppo": "cc"
+  },
+  {
+   "id": "stile_del_maestro_delle_bestie",
+   "nome": "Stile del maestro delle bestie",
+   "tipo": "combattimento, stile",
+   "descrizione": "Si protegge con ostinazione il proprio compagno, il migliore degli amici.",
+   "requisiti": "Carisma 13; Conoscenze (natura) 1 grado; Compagno naturale.",
+   "testo": "Quando si è adiacenti al proprio compagno naturale e viene effettuato un attacco contro di esso, se si è adiacenti anche alla creatura che attacca, si può tentare una prova di Conoscenze (natura) come azione immediata per annullare il colpo. Il colpo è annullato se il risultato della prova di Conoscenze (natura) supera il tiro per colpire dell’attaccante.",
+   "normale": "",
+   "speciale": "Non si può usare questo stile se si sta cavalcando il proprio compagno naturale.",
+   "gruppo": "cc"
+  },
+  {
+   "id": "tattiche_del_branco",
+   "nome": "Tattiche del branco",
+   "tipo": "",
+   "descrizione": "Si addestra il proprio compagno a combattere secondo le proprie tattiche.",
+   "requisiti": "Intelligenza 13; Privilegio di classe compagno naturale.",
+   "testo": "Il proprio compagno naturale è considerato in possesso di tutti i talenti di squadra posseduti dal personaggio ai fini di stabilire se il personaggio o i suoi alleati ricevono un bonus da un talento di squadra. Il compagno naturale non riceve alcun bonus da questi talenti, a meno che non possieda davvero i talenti di squadra. La posizione e le azioni del personaggio e di tutti gli alleati devono comunque soddisfare i requisiti descritti nel talento di squadra per ottenere il bonus previsto.",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "cc"
+  },
+  {
+   "id": "volto_amico",
+   "nome": "Volto amico",
+   "tipo": "",
+   "descrizione": "Gli altri animali della propria specie si fidano ciecamente del compagno, e di chi lo accompagna.",
+   "requisiti": "Compagno naturale.",
+   "testo": "Gli altri animali di tipo simile al compagno naturale (i gatti con i felini, le aquile con i rapaci, le rane con gli anfibi e così via) hanno l’atteggiamento iniziale nei suoi confronti migliorato di due gradi. Il loro atteggiamento nei confronti del suo padrone è migliorato di un grado.",
+   "normale": "",
+   "speciale": "Se il padrone possiede il privilegio Aspetto animale, questo talento si applica anche a tutti gli animali di tipo simile a quello dell’aspetto animale attivo.",
+   "gruppo": "cc"
   },
   {
    "id": "richiamo_naturale",
@@ -271,7 +602,30 @@
    "requisiti": "Privilegio di classe che fornisce un compagno naturale.",
    "testo": "Si sceglie un tipo di creatura tra Animale, Parassita e Vegetale. Quando si cerca in natura un compagno naturale del tipo scelto, la probabilità di trovarlo è aumentata del 10%. Inoltre, i compagni del tipo scelto trovati in natura ottengono bonus +2 a una caratteristica a scelta.",
    "normale": "",
-   "speciale": "Un personaggio che scelga questo talento non può scegliere il talento Addestratore."
+   "speciale": "Un personaggio che scelga questo talento non può scegliere il talento Addestratore.",
+   "gruppo": "altro"
+  },
+  {
+   "id": "cavaliere_dell_ippogrifo",
+   "nome": "Cavaliere dell'ippogrifo",
+   "tipo": "",
+   "descrizione": "Ci si è diplomati a una scuola d'élite per ippogrifi: non solo si può cavalcare un ippogrifo con grande abilità, ma ci si può anche legare con esso.",
+   "requisiti": "Cavalcare 6 gradi; Ranger di 4° livello con Legame del cacciatore (opzione Compagno naturale).",
+   "testo": "Si può scegliere un ippogrifo come compagno naturale di Legame del cacciatore (in deroga alle restrizioni di tipo), con le statistiche del talento Cavalcatura mostruosa e livello effettivo pari al livello di ranger −3; fino al 17° livello vola al massimo a 1 m da terra. Si ottiene bonus +2 alle prove di Cavalcare effettuate mentre si cavalca il proprio compagno ippogrifo. Ogni volta che ci si trova entro 6 m dall'ippogrifo, questo ottiene bonus +2 ai Tiri Salvezza contro gli effetti di [PAURA].",
+   "normale": "",
+   "speciale": "",
+   "gruppo": "altro"
+  },
+  {
+   "id": "cavalcatura_ridotta",
+   "nome": "Cavalcatura ridotta",
+   "tipo": "combattimento",
+   "descrizione": "Si è appreso come cavalcare bestie di taglie inferiori alla norma.",
+   "requisiti": "Cavalcare 1 grado.",
+   "testo": "Si possono cavalcare creature della propria categoria di taglia, sebbene l'ingombro e altri fattori potrebbero limitare l'uso di questa capacità.",
+   "normale": "Tipicamente una cavalcatura adatta deve essere di almeno una categoria di taglia maggiore rispetto alla propria.",
+   "speciale": "",
+   "gruppo": "altro"
   }
  ]
 }

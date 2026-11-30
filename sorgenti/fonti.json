@@ -1,5 +1,5 @@
 {
- "_nota": "Classi e archetipi che forniscono un compagno naturale o una cavalcatura speciale (Vol. 2 - Classi 2.5.21: 33 fonti, ricontrollate il 30/11/2026; le prime 29 dalla 2.5.1, 3 aggiunte con la 2.5.16, Cavaliere nero con la 2.5.21). livello: scarto rispetto al livello di classe; pienoDal: da quel livello di classe lo scarto vale 0. ammessi: filtri sul Bestiario (vedi motore). note: testi mostrati sulla scheda dal livello di classe indicato.",
+ "_nota": "Classi e archetipi che forniscono un compagno naturale o una cavalcatura speciale (Vol. 2 - Classi 2.5.22: 33 fonti, ricontrollate il 30/11/2026, nella 2.5.22 cambia solo l'ambiente del Cavalcaonde, «Addestratore (acque)»; le prime 29 dalla 2.5.1, 3 aggiunte con la 2.5.16, Cavaliere nero con la 2.5.21). livello: scarto rispetto al livello di classe; pienoDal: da quel livello di classe lo scarto vale 0. ammessi: filtri sul Bestiario (vedi motore). note: testi mostrati sulla scheda dal livello di classe indicato.",
  "ordinanza": ["Cammello, Dromedario", "Cane", "Cavallo, Zebra", "Delfino", "Pony"],
  "fonti": [
   {"id": "druido", "classe": "Druido", "nome": "Druido", "tipo": "compagno", "dal": 1, "scarto": 0,
@@ -100,7 +100,7 @@
 
   {"id": "cavalcaonde", "classe": "Cavaliere", "nome": "Cavaliere — Cavalcaonde", "tipo": "cavalcatura", "dal": 1, "scarto": 0,
    "ammessi": {"tipi": ["acquatico"], "esclusivi": ["Cavalcaonde"]}, "addestratore": true,
-   "note": [{"liv": 1, "testo": "Ottiene il talento Addestratore (ambienti acquatici)."},
+   "note": [{"liv": 1, "testo": "Ottiene il talento Addestratore (acque)."},
             {"liv": 1, "testo": "Padrone e cavalcatura non raddoppiano la penalità di armatura nelle prove di Nuotare."},
             {"liv": 3, "testo": "Nuotando in arcione, entrambi ottengono Posizione velata (vedi Vol. 2)."},
             {"liv": 4, "testo": "Alghe sul corpo della cavalcatura riducono il fabbisogno di ossigeno (vedi Vol. 2)."}]},

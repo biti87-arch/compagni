@@ -1,0 +1,291 @@
+{
+ "fonte": "Vol. 2 - Classi 2.5.22",
+ "evoluzioni": [
+  {
+   "id": "addestrato",
+   "nome": "Addestrato",
+   "requisiti": "",
+   "testo": "L’eidolon ottiene bonus razziale +5 a un’abilità a scelta.",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma ognuna deve essere associata un’abilità diversa."
+  },
+  {
+   "id": "afferrante",
+   "nome": "Afferrante",
+   "requisiti": "",
+   "testo": "L’eidolon sviluppa barbigli, ventose o altri sistemi atti a trattenere i nemici, ottenendo così +4 alle manovre per iniziare o mantenere una lotta.",
+   "speciale": ""
+  },
+  {
+   "id": "anfibio",
+   "nome": "Anfibio",
+   "requisiti": "",
+   "testo": "L'eidolon ottiene il talento Anfibio (pari a velocità su terreno).",
+   "speciale": ""
+  },
+  {
+   "id": "apparato_natatorio",
+   "nome": "Apparato natatorio",
+   "requisiti": "",
+   "testo": "L'eidolon sviluppa mani palmate, pinne o un altro sistema natatorio, ottenendo così bonus +6 m alla velocità di Nuotare.",
+   "speciale": "Questa evoluzione può essere selezionata più volte."
+  },
+  {
+   "id": "armatura_naturale_migliorata",
+   "nome": "Armatura naturale migliorata",
+   "requisiti": "",
+   "testo": "L'eidolon sviluppa una difesa naturale che gli fornisce bonus di potenziamento +2 alla CA Naturale già esistente.",
+   "speciale": "Questa evoluzione può essere selezionata una seconda volta al 10° livello di convocatore."
+  },
+  {
+   "id": "artigli",
+   "nome": "Artigli",
+   "requisiti": "Evoluzione Arti [braccia] a cui associare questa evoluzione.",
+   "testo": "L’eidolon ottiene due attacchi primari di Artiglio che infliggono 1d4 danni.",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma ognuna deve essere associata a un’evoluzione Arti [braccia] a cui non sia già stata associata un’altra evoluzione."
+  },
+  {
+   "id": "attacchi_magici",
+   "nome": "Attacchi magici",
+   "requisiti": "",
+   "testo": "Gli attacchi dell'eidolon sono considerati magici. Al 10° livello di convocatore, gli attacchi dell'eidolon sono anche considerati allineati come l'allineamento del convocatore.",
+   "speciale": ""
+  },
+  {
+   "id": "bonus_ai_tiri_salvezza",
+   "nome": "Bonus ai Tiri Salvezza",
+   "requisiti": "",
+   "testo": "L’eidolon ottiene +3 ai Tiri Salvezza contro un tipo di effetto a scelta (ad esempio [PAURA], [VELENO] o [INFLUENZA MENTALE]).",
+   "speciale": "selezionabile più volte, ogni volta per un tipo di effetto diverso."
+  },
+  {
+   "id": "cacciatore",
+   "nome": "Cacciatore",
+   "requisiti": "evoluzione Fiuto.",
+   "testo": "L’eidolon può seguire le tracce tramite l’olfatto usando Sopravvivenza e ottiene +4 alle prove per inseguire una creatura di cui ha percepito l’odore.",
+   "speciale": ""
+  },
+  {
+   "id": "coda",
+   "nome": "Coda",
+   "requisiti": "",
+   "testo": "L’eidolon sviluppa una lunga coda che gli fornisce bonus razziale +4 Acrobazia (equilibrio).",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma per ogni coda aggiuntiva il bonus ad Acrobazia (equilibrio) aumenta di +2."
+  },
+  {
+   "id": "coda_prensile",
+   "nome": "Coda prensile",
+   "requisiti": "evoluzione Coda.",
+   "testo": "La coda dell’eidolon diventa abile: può riporre o recuperare un oggetto immagazzinato come azione gratuita, reggere oggetti leggeri e manipolare interruttori, leve o simili. Non può impugnare armi né essere usata per attaccare, a meno di altre evoluzioni.",
+   "speciale": ""
+  },
+  {
+   "id": "colpo_di_coda",
+   "nome": "Colpo di coda",
+   "requisiti": "Evoluzione Coda a cui associare questa evoluzione.",
+   "testo": "L’eidolon ottiene un attacco secondario di Colpo di coda che infligge 1d8 danni (attacco secondario: -5 al tiro per colpire, metà bonus di Forza al danno). Se l’eidolon effettua un solo attacco di Colpo di coda, esso è considerato un attacco naturale primario.",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma ognuna deve essere associata a un’evoluzione Coda a cui non sia già stata associata un’altra evoluzione."
+  },
+  {
+   "id": "competenza_nelle_armi_da_guerra",
+   "nome": "Competenza nelle armi da guerra",
+   "requisiti": "Evoluzione Competenza nelle armi semplici.",
+   "testo": "L'eidolon ottiene il talento Competenza nelle armi da guerra.",
+   "speciale": ""
+  },
+  {
+   "id": "competenza_nelle_armi_semplici",
+   "nome": "Competenza nelle armi semplici",
+   "requisiti": "",
+   "testo": "L'eidolon ottiene il talento Competenza nelle armi semplici.",
+   "speciale": ""
+  },
+  {
+   "id": "danno_naturale_migliorato",
+   "nome": "Danno naturale migliorato",
+   "requisiti": "Un tipo di attacco naturale posseduto.",
+   "testo": "I dadi di danno del tipo di attacco naturale scelto aumentano di una categoria (es. 1d6 → 1d8).",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma ognuna deve essere associata a un tipo di attacco naturale diverso. Il dado di danno di un attacco naturale non può essere aumentato sia da questa evoluzione sia dal talento Attacco Naturale Migliorato: i due incrementi non si cumulano sullo stesso attacco."
+  },
+  {
+   "id": "fiuto",
+   "nome": "Fiuto",
+   "requisiti": "",
+   "testo": "L’eidolon ottiene Fiuto 9 m.",
+   "speciale": ""
+  },
+  {
+   "id": "morso",
+   "nome": "Morso",
+   "requisiti": "",
+   "testo": "L'eidolon ottiene un attacco primario di Morso che infligge 1d6 danni + una volta e mezzo il bonus di Forza.",
+   "speciale": ""
+  },
+  {
+   "id": "presenza_innaturale",
+   "nome": "Presenza innaturale",
+   "requisiti": "",
+   "testo": "Gli animali comuni non si avvicinano a meno di 3 m dall’eidolon, salvo prova di Cavalcare o Sopravvivenza con CD 25.",
+   "speciale": ""
+  },
+  {
+   "id": "pungiglione",
+   "nome": "Pungiglione",
+   "requisiti": "Evoluzione Coda a cui associare questa evoluzione.",
+   "testo": "L'eidolon sviluppa un lungo aculeo sulla sommità della coda, ottenendo un attacco primario di Pungiglione che infligge 1d6 danni.",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma ognuna deve essere associata a un’evoluzione Coda a cui non sia già stata associata un’altra evoluzione."
+  },
+  {
+   "id": "resistenza",
+   "nome": "Resistenza",
+   "requisiti": "",
+   "testo": "L'eidolon sviluppa RE 5 verso un tipo di energia a scelta tra acido, elettricità, freddo o fuoco. Questa RE aumenta di 5 al 6° livello e ogni tre ulteriori livelli di convocatore.",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma ognuna deve essere associata a un tipo di energia diversa."
+  },
+  {
+   "id": "sanguinamento",
+   "nome": "Sanguinamento",
+   "requisiti": "Un tipo di attacco naturale posseduto.",
+   "testo": "Il tipo di attacco naturale scelto infligge [sanguinamento 1d6].",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma ognuna deve essere associata a un tipo di attacco naturale diverso."
+  },
+  {
+   "id": "sbilanciare",
+   "nome": "Sbilanciare",
+   "requisiti": "Evoluzione Morso.",
+   "testo": "Quando l’eidolon colpisce con un attacco di Morso una creatura di taglia pari o inferiore alla propria, come azione gratuita che non provoca attacchi di opportunità, può effettuare contro di essa una manovra di Sbilanciare. Se la manovra fallisce, l'eidolon non può essere sbilanciato a sua volta.",
+   "speciale": ""
+  },
+  {
+   "id": "scalare",
+   "nome": "Scalare",
+   "requisiti": "",
+   "testo": "L'eidolon sviluppa un efficiente sistema di scalata, ottenendo così una velocità di Scalare pari a metà velocità su terreno.",
+   "speciale": ""
+  },
+  {
+   "id": "schianto",
+   "nome": "Schianto",
+   "requisiti": "Evoluzione Arti [braccia] a cui associare questa evoluzione.",
+   "testo": "L’eidolon ottiene un devastante attacco primario di Schianto che infligge 1d8 danni. Sostituzione: Se l’eidolon possiede l’evoluzione Schianto grazie alla propria forma base, può sostituirla con l’evoluzione Chele spendendo 1 solo punto evoluzione.",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma ognuna deve essere associata a un’evoluzione Arti [braccia] a cui non sia già stata associata un’altra evoluzione."
+  },
+  {
+   "id": "sguardo_ipnotico",
+   "nome": "Sguardo ipnotico",
+   "requisiti": "",
+   "testo": "Come azione standard, l’eidolon può dirigere il proprio sguardo verso una creatura entro 9 m. La vittima deve superare un Tiro Salvezza su Volontà con CD 10 + metà Dadi Vita dell’eidolon + bonus di Carisma dell’eidolon o diventare inferma per 1 minuto. Questo è un effetto [visivo] e [influenza mentale].",
+   "speciale": ""
+  },
+  {
+   "id": "slot_condiviso",
+   "nome": "Slot condiviso",
+   "requisiti": "",
+   "testo": "Se il convocatore e l’eidolon indossano oggetti magici nei medesimi slot, un singolo oggetto dell’eidolon rimane attivo.",
+   "speciale": "Questa evoluzione può essere selezionata più volte e ogni volta un singolo oggetto addizionale dell’eidolon può rimanere attivo"
+  },
+  {
+   "id": "spingere",
+   "nome": "Spingere",
+   "requisiti": "Un tipo di attacco naturale posseduto.",
+   "testo": "Quando l’eidolon colpisce con il tipo di attacco naturale scelto una creatura di taglia pari o inferiore alla propria, come azione gratuita che non provoca attacchi di opportunità, può effettuare contro di essa una manovra di Spingere.",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma ognuna deve essere associata a un tipo di attacco naturale diverso."
+  },
+  {
+   "id": "tentacolo",
+   "nome": "Tentacolo",
+   "requisiti": "",
+   "testo": "L'eidolon sviluppa un lungo tentacolo sinuoso, ottenendo un attacco secondario di Tentacolo che infligge 1d4 danni (attacco secondario: -5 al tiro per colpire, metà bonus di Forza al danno). Se l’eidolon effettua un solo attacco di Tentacolo, esso è considerato un attacco naturale primario.",
+   "speciale": "Questa evoluzione può essere selezionata più volte."
+  },
+  {
+   "id": "tiri_salvezza_migliorati",
+   "nome": "Tiri Salvezza migliorati",
+   "requisiti": "",
+   "testo": "L'eidolon ottiene +1 ai Tiri Salvezza.",
+   "speciale": "Questa evoluzione può essere selezionata una seconda volta al 10° livello di convocatore."
+  },
+  {
+   "id": "trascinare",
+   "nome": "Trascinare",
+   "requisiti": "Un tipo di attacco naturale posseduto che abbia una portata di almeno 3 m.",
+   "testo": "Quando l’eidolon colpisce con il tipo di attacco naturale scelto una creatura di taglia pari o inferiore alla propria, come azione gratuita che non provoca attacchi di opportunità, può effettuare contro di essa una manovra di Trascinare.",
+   "speciale": "Questa evoluzione può essere selezionata più volte, ma ognuna deve essere associata a un tipo di attacco naturale diverso."
+  },
+  {
+   "id": "viscido",
+   "nome": "Viscido",
+   "requisiti": "",
+   "testo": "L’eidolon ottiene +4 Artista della fuga e +4 DMC per sfuggire alla lotta.",
+   "speciale": ""
+  },
+  {
+   "id": "vista_vitale",
+   "nome": "Vista vitale",
+   "requisiti": "",
+   "testo": "Come azione di movimento l’eidolon può concentrarsi su un singolo individuo in vista entro 18 m e determinare se è vivo, morto o non morto.",
+   "speciale": ""
+  }
+ ],
+ "aspetti": [
+  {
+   "id": "falco",
+   "nome": "Falco",
+   "testo": "Bonus di competenza +4 Percezione. Questo bonus diventa +6 all'8° livello."
+  },
+  {
+   "id": "gatto",
+   "nome": "Gatto",
+   "testo": "Talento Schivare."
+  },
+  {
+   "id": "ghepardo",
+   "nome": "Ghepardo",
+   "testo": "Bonus di potenziamento +3 m alla velocità su terreno se non si indossa un’armatura pesante. Questo bonus diventa +6 m all'8° livello."
+  },
+  {
+   "id": "lince",
+   "nome": "Lince",
+   "testo": "Bonus di potenziamento +2 Destrezza. Questo bonus diventa +4 all’8° livello."
+  },
+  {
+   "id": "lupo",
+   "nome": "Lupo",
+   "testo": "Capacità Fiuto."
+  },
+  {
+   "id": "orso",
+   "nome": "Orso",
+   "testo": "Bonus di potenziamento +2 Costituzione. Questo bonus diventa +4 all’8° livello."
+  },
+  {
+   "id": "pipistrello",
+   "nome": "Pipistrello",
+   "testo": "Scurovisione 18 m. Al 15° livello, si ottiene anche Percezione cieca 3 m."
+  },
+  {
+   "id": "rospo",
+   "nome": "Rospo",
+   "testo": "Bonus di competenza +4 Nuotare e +4 Acrobazia (saltare). Questi bonus diventano +6 all’8° livello."
+  },
+  {
+   "id": "scimmia",
+   "nome": "Scimmia",
+   "testo": "Bonus di competenza +4 Scalare. Questo bonus diventa +6 all'8° livello."
+  },
+  {
+   "id": "serpente",
+   "nome": "Serpente",
+   "testo": "Bonus +2 ai tiri per colpire con attacchi di opportunità e di schivare +2 alla CA contro gli attacchi di opportunità. Questi bonus diventano +4 all’8° livello."
+  },
+  {
+   "id": "topo",
+   "nome": "Topo",
+   "testo": "Bonus di competenza +4 Furtività. Questo bonus diventa +6 all'8° livello."
+  },
+  {
+   "id": "toro",
+   "nome": "Toro",
+   "testo": "Bonus di potenziamento +2 Forza. Questo bonus diventa +4 all’8° livello."
+  }
+ ]
+}

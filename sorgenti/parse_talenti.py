@@ -1,7 +1,8 @@
-"""Talenti per l'app dal Vol. 5 – Libro dei Talenti 3.0.1 (.docx in sorgenti/docx/).
+"""Talenti per l'app dal Vol. 5 – Libro dei Talenti 3.0.2 (.docx in sorgenti/docx/).
 Uso: python3 sorgenti/parse_talenti.py [percorso_docx]  →  sorgenti/talenti.json
 - selvatici: la sezione «Talenti Selvatici» (Cap. 5);
-- padrone: Addestratore (Talenti dei Compagni e delle cavalcature) e Richiamo naturale (Talenti del Druido).
+- padrone: tutta la sezione «Talenti dei Compagni e delle cavalcature» (31 voci, gruppo «cc»), più Richiamo naturale
+  (Talenti del Druido), Cavaliere dell'ippogrifo (Talenti del Ranger) e Cavalcatura ridotta (combattimento).
 Ogni voce del Vol. 5 comincia con un paragrafo con il segnalibro «tal_…»; il nome è senza il tipo
 («Ghermire», tipo «mostruosi»), così gli id dei dati salvati non cambiano.
 Le correzioni decise ma non ancora nel manuale stanno in CORREZIONI, in fondo."""
@@ -61,11 +62,13 @@ def voce(i):
 inizio = next(i for i, p in enumerate(P) if p[0].startswith('Heading') and p[2] == 'Talenti Selvatici')
 fine = next(i for i in range(inizio + 1, len(P)) if P[i][0].startswith('Heading'))
 selvatici = [voce(i) for i in range(inizio, fine) if P[i][1]]
-padrone = []
-for nome in ('Addestratore', 'Richiamo naturale'):
+inizio = next(i for i, p in enumerate(P) if p[0].startswith('Heading') and p[2] == 'Talenti dei Compagni e delle cavalcature')
+fine = next(i for i in range(inizio + 1, len(P)) if P[i][0].startswith('Heading'))
+padrone = [dict(voce(i), gruppo='cc') for i in range(inizio, fine) if P[i][1]]
+for nome in ('Richiamo naturale', "Cavaliere dell'ippogrifo", 'Cavalcatura ridotta (combattimento)'):
     i = [k for k, p in enumerate(P) if p[1] and p[2] == nome]
     assert len(i) == 1, ('voce non trovata o doppia', nome, i)
-    padrone.append(voce(i[0]))
+    padrone.append(dict(voce(i[0]), gruppo='altro'))
 
 tutte = {v['nome']: v for v in selvatici + padrone}
 for nome, campo, da, a in CORREZIONI:
@@ -76,4 +79,4 @@ for nome, campo, da, a in CORREZIONI:
 
 json.dump({'fonte': os.path.basename(DOCX)[:-5], 'selvatici': selvatici, 'padrone': padrone},
           open(os.path.join(R, 'talenti.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-print(len(selvatici), 'selvatici,', len(padrone), 'del padrone')
+print(len(selvatici), 'selvatici,', len(padrone), 'del padrone (' + str(sum(v['gruppo'] == 'cc' for v in padrone)) + ' della sezione)')

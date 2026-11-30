@@ -8499,5 +8499,518 @@
    ]
   },
   "id": "zucca_di_fuoco"
+ },
+ {
+  "nome": "Grifone",
+  "categoria": "bestia magica",
+  "tipi": [],
+  "rarita": "raro",
+  "esclusivo": null,
+  "habitat": "montagne (temperate)",
+  "taglia": "grande",
+  "velocita": {
+   "terra": 9.0,
+   "volare": 12.0,
+   "manovrabilita": "media",
+   "nota": "non può trasportare un cavaliere in volo"
+  },
+  "ca_nat": 4,
+  "attacchi_testo": "Morso (1d6)",
+  "attacchi": [
+   [
+    {
+     "n": 1,
+     "nome": "Morso",
+     "dado": "1d6",
+     "nota": null,
+     "extra": null,
+     "secondario": false
+    }
+   ]
+  ],
+  "altro": [],
+  "sensi": "Scurovisione 18 m, Visione crepuscolare, Fiuto",
+  "car": {
+   "For": 16,
+   "Des": 15,
+   "Cos": 16,
+   "Int": 5,
+   "Sag": 13,
+   "Car": 8
+  },
+  "speciali": [
+   "Linguaggi: capisce il Comune, ma non può parlarlo."
+  ],
+  "avanzamento": {
+   "ca_nat": 2,
+   "mod_car": {
+    "For": 2,
+    "Cos": 2
+   },
+   "attacchi_testo": "Morso (1d6), 2 Artigli (1d6)",
+   "attacchi": [
+    [
+     {
+      "n": 1,
+      "nome": "Morso",
+      "dado": "1d6",
+      "nota": null,
+      "extra": null,
+      "secondario": false
+     },
+     {
+      "n": 2,
+      "nome": "Artigli",
+      "dado": "1d6",
+      "nota": null,
+      "extra": null,
+      "secondario": false
+     }
+    ]
+   ],
+   "velocita": {
+    "terra": 12.0,
+    "volare": 24.0
+   },
+   "livello": 7,
+   "speciali": [
+    "Balzare: quando carica, può effettuare un attacco completo, compreso lo Sperone.",
+    "Sperone: quando carica con Balzare o quando è in lotta con un avversario, ottiene 2 attacchi di Artiglio aggiuntivi (1d6)."
+   ]
+  },
+  "talento": "cavalcatura_mostruosa",
+  "disponibile": null,
+  "requisitiAgg": "Conoscenze (natura), Diplomazia o Intimidire 5 gradi; Cavalcare 5 gradi",
+  "padronanza": {
+   "livello": 7,
+   "testo": "può trasportare un cavaliere in volo, a metà della sua velocità di Volare."
+  },
+  "id": "grifone"
+ },
+ {
+  "nome": "Ippocampo",
+  "categoria": "bestia magica",
+  "tipi": [],
+  "rarita": "raro",
+  "esclusivo": null,
+  "habitat": "mari (caldi o temperati)",
+  "taglia": "grande",
+  "velocita": {
+   "terra": 1.5,
+   "nuotare": 12.0
+  },
+  "ca_nat": 4,
+  "attacchi_testo": "Morso (1d4)",
+  "attacchi": [
+   [
+    {
+     "n": 1,
+     "nome": "Morso",
+     "dado": "1d4",
+     "nota": null,
+     "extra": null,
+     "secondario": false
+    }
+   ]
+  ],
+  "altro": [],
+  "sensi": "Scurovisione 18 m, Visione crepuscolare, Fiuto",
+  "car": {
+   "For": 16,
+   "Des": 9,
+   "Cos": 15,
+   "Int": 2,
+   "Sag": 12,
+   "Car": 11
+  },
+  "speciali": [],
+  "avanzamento": {
+   "mod_car": {
+    "For": 2,
+    "Des": 4
+   },
+   "attacchi_testo": "Morso (1d6)",
+   "attacchi": [
+    [
+     {
+      "n": 1,
+      "nome": "Morso",
+      "dado": "1d6",
+      "nota": null,
+      "extra": null,
+      "secondario": false
+     }
+    ]
+   ],
+   "livello": 4,
+   "speciali": []
+  },
+  "talento": "cavalcatura_mostruosa",
+  "disponibile": null,
+  "requisitiAgg": null,
+  "padronanza": {
+   "livello": 7,
+   "testo": "+6 m alla velocità di Nuotare; ottiene un attacco secondario di Colpo di coda (1d4 + metà del bonus di Forza)."
+  },
+  "id": "ippocampo"
+ },
+ {
+  "nome": "Ippogrifo",
+  "categoria": "bestia magica",
+  "tipi": [],
+  "rarita": "raro",
+  "esclusivo": null,
+  "habitat": "pianure (temperate)",
+  "taglia": "grande",
+  "velocita": {
+   "terra": 12.0,
+   "volare": 18.0,
+   "manovrabilita": "media",
+   "nota": "non può trasportare un cavaliere in volo"
+  },
+  "ca_nat": 2,
+  "attacchi_testo": "Morso (1d6)",
+  "attacchi": [
+   [
+    {
+     "n": 1,
+     "nome": "Morso",
+     "dado": "1d6",
+     "nota": null,
+     "extra": null,
+     "secondario": false
+    }
+   ]
+  ],
+  "altro": [],
+  "sensi": "Scurovisione 18 m, Visione crepuscolare, Fiuto",
+  "car": {
+   "For": 15,
+   "Des": 15,
+   "Cos": 14,
+   "Int": 2,
+   "Sag": 12,
+   "Car": 9
+  },
+  "speciali": [],
+  "avanzamento": {
+   "mod_car": {
+    "For": 2,
+    "Cos": 2
+   },
+   "attacchi_testo": "Morso (1d6), 2 Artigli (1d4)",
+   "attacchi": [
+    [
+     {
+      "n": 1,
+      "nome": "Morso",
+      "dado": "1d6",
+      "nota": null,
+      "extra": null,
+      "secondario": false
+     },
+     {
+      "n": 2,
+      "nome": "Artigli",
+      "dado": "1d4",
+      "nota": null,
+      "extra": null,
+      "secondario": false
+     }
+    ]
+   ],
+   "velocita": {
+    "volare": 30.0
+   },
+   "livello": 4,
+   "speciali": []
+  },
+  "talento": "cavalcatura_mostruosa",
+  "disponibile": null,
+  "requisitiAgg": null,
+  "padronanza": {
+   "livello": 7,
+   "testo": "può trasportare un cavaliere in volo, a metà della sua velocità di Volare."
+  },
+  "id": "ippogrifo"
+ },
+ {
+  "nome": "Worg",
+  "categoria": "bestia magica",
+  "tipi": [],
+  "rarita": "raro",
+  "esclusivo": null,
+  "habitat": "foreste (temperate), pianure (temperate)",
+  "taglia": "media",
+  "velocita": {
+   "terra": 15.0
+  },
+  "ca_nat": 2,
+  "attacchi_testo": "Morso (1d6)",
+  "attacchi": [
+   [
+    {
+     "n": 1,
+     "nome": "Morso",
+     "dado": "1d6",
+     "nota": null,
+     "extra": null,
+     "secondario": false
+    }
+   ]
+  ],
+  "altro": [],
+  "sensi": "Scurovisione 18 m, Visione crepuscolare, Fiuto",
+  "car": {
+   "For": 17,
+   "Des": 15,
+   "Cos": 13,
+   "Int": 6,
+   "Sag": 14,
+   "Car": 10
+  },
+  "speciali": [
+   "Linguaggi: parla il Comune e il Goblin."
+  ],
+  "avanzamento": {
+   "ca_nat": 2,
+   "mod_car": {
+    "For": 2,
+    "Cos": 2
+   },
+   "attacchi_testo": "Morso (1d8 più Sbilanciare)",
+   "attacchi": [
+    [
+     {
+      "n": 1,
+      "nome": "Morso",
+      "dado": "1d8",
+      "nota": null,
+      "extra": "Sbilanciare",
+      "secondario": false
+     }
+    ]
+   ],
+   "livello": 4,
+   "speciali": [
+    "Sbilanciare: se colpisce con il Morso, può tentare di sbilanciare l’avversario come azione gratuita senza provocare attacchi di opportunità; se il tentativo fallisce, non può essere sbilanciato a sua volta."
+   ]
+  },
+  "talento": "cavalcatura_mostruosa",
+  "disponibile": null,
+  "requisitiAgg": "allineamento entro un passo da neutrale malvagio",
+  "padronanza": {
+   "livello": 7,
+   "testo": "una volta al giorno, come azione standard, può emettere un ululato in un cono di 9 m: le creature nel cono devono superare un Tiro Salvezza su Volontà con CD 10 + metà DV + bonus di Carisma o sono spaventate per 1d4 round; chi lo supera è scosso per 1 round. Effetto di [PAURA]."
+  },
+  "id": "worg"
+ },
+ {
+  "nome": "Cubo gelatinoso",
+  "categoria": "melma",
+  "tipi": [],
+  "rarita": "raro",
+  "esclusivo": null,
+  "habitat": "ambienti sotterranei (caldi, freddi o temperati)",
+  "taglia": "grande",
+  "velocita": {
+   "terra": 6.0
+  },
+  "ca_nat": 6,
+  "attacchi_testo": "Schianto (1d6 più 1d6 danni da acido e Paralisi)",
+  "attacchi": [
+   [
+    {
+     "n": 1,
+     "nome": "Schianto",
+     "dado": "1d6",
+     "nota": null,
+     "extra": "1d6 danni da acido e Paralisi",
+     "secondario": false
+    }
+   ]
+  ],
+  "altro": [],
+  "sensi": "Vista cieca 18 m",
+  "car": {
+   "For": 12,
+   "Des": 1,
+   "Cos": 20,
+   "Int": null,
+   "Sag": 1,
+   "Car": 1
+  },
+  "speciali": [
+   "Acido: l’acido del cubo gelatinoso non danneggia il metallo né la pietra.",
+   "Avvolgere: come azione standard, si muove sopra le creature di taglia grande o inferiore che si trovano sul suo percorso, cercando di avvolgerne il più possibile; nel round in cui avvolge non può attaccare con lo Schianto. Chi effettua un attacco di opportunità contro il cubo non può tentare il Tiro Salvezza; gli altri evitano di essere avvolti superando un Tiro Salvezza su Riflessi con CD 10 + metà DV + bonus di Forza, e vengono spinti di lato o dietro al cubo (a loro scelta). Le creature avvolte subiscono l’acido e la Paralisi del cubo, sono immobilizzate, rischiano il soffocamento e restano intrappolate nel suo corpo finché restano immobilizzate.",
+   "Paralisi: una creatura colpita dallo Schianto o avvolta deve superare un Tiro Salvezza su Tempra con CD 10 + metà DV + bonus di Costituzione o è paralizzata per 1d4 round. Il cubo avvolge automaticamente un avversario paralizzato.",
+   "Trasparente: serve una prova di Percezione con CD 15 per notare il cubo immobile; una creatura che non lo nota e ci entra viene avvolta automaticamente.",
+   "Immunità: elettricità."
+  ],
+  "avanzamento": {
+   "livello": null,
+   "speciali": []
+  },
+  "talento": "compagno_melma",
+  "disponibile": 7,
+  "requisitiAgg": null,
+  "padronanza": null,
+  "id": "cubo_gelatinoso"
+ },
+ {
+  "nome": "Gelatina ocra",
+  "categoria": "melma",
+  "tipi": [],
+  "rarita": "raro",
+  "esclusivo": null,
+  "habitat": "acquitrini (temperati), ambienti sotterranei (temperati), paludi (temperate)",
+  "taglia": "grande",
+  "velocita": {
+   "terra": 6.0,
+   "scalare": 6.0
+  },
+  "ca_nat": 5,
+  "attacchi_testo": "Schianto (2d4 più 1d4 danni da acido, Afferrare e Stritolare)",
+  "attacchi": [
+   [
+    {
+     "n": 1,
+     "nome": "Schianto",
+     "dado": "2d4",
+     "nota": null,
+     "extra": "1d4 danni da acido, Afferrare e Stritolare",
+     "secondario": false
+    }
+   ]
+  ],
+  "altro": [],
+  "sensi": "Vista cieca 18 m",
+  "car": {
+   "For": 14,
+   "Des": 1,
+   "Cos": 16,
+   "Int": null,
+   "Sag": 1,
+   "Car": 1
+  },
+  "speciali": [
+   "Acido: dissolve solo la carne (non le ossa) e non danneggia gli oggetti; le creature che non sono fatte di carne (la maggior parte dei costrutti, le creature incorporee, le melme, i non morti scheletrici e i vegetali) sono immuni all’acido della gelatina ocra.",
+   "Dividersi: le armi taglienti e perforanti e gli attacchi di elettricità la dividono (vedi Dividersi): le parti diventano di taglia media (Schianto 1d6) e poi piccola (Schianto 1d4).",
+   "Stritolare: quando afferra con successo un nemico, infligge automaticamente 2d4 danni contundenti + metà del bonus di Forza, più 1d4 danni da acido.",
+   "Immunità: elettricità, danni taglienti e perforanti (salvo quanto indicato in Dividersi)."
+  ],
+  "avanzamento": {
+   "livello": null,
+   "speciali": []
+  },
+  "talento": "compagno_melma",
+  "disponibile": 10,
+  "requisitiAgg": null,
+  "padronanza": null,
+  "id": "gelatina_ocra"
+ },
+ {
+  "nome": "Melma grigia",
+  "categoria": "melma",
+  "tipi": [],
+  "rarita": "raro",
+  "esclusivo": null,
+  "habitat": "acquitrini (freddi), ambienti sotterranei (caldi, freddi o temperati), paludi (fredde)",
+  "taglia": "media",
+  "velocita": {
+   "terra": 6.0
+  },
+  "ca_nat": 4,
+  "attacchi_testo": "Schianto (1d6 più 1d6 danni da acido, Afferrare e Stritolare)",
+  "attacchi": [
+   [
+    {
+     "n": 1,
+     "nome": "Schianto",
+     "dado": "1d6",
+     "nota": null,
+     "extra": "1d6 danni da acido, Afferrare e Stritolare",
+     "secondario": false
+    }
+   ]
+  ],
+  "altro": [],
+  "sensi": "Vista cieca 18 m",
+  "car": {
+   "For": 16,
+   "Des": 1,
+   "Cos": 20,
+   "Int": null,
+   "Sag": 1,
+   "Car": 1
+  },
+  "speciali": [
+   "Acido: dissolve i metalli e i materiali organici, ma non la pietra. Quando la melma grigia stritola una creatura, l’armatura, lo scudo o gli abiti di quella creatura sono corrosi; un’arma di legno o di metallo che colpisce la melma grigia è corrosa (vedi Acido e oggetti). Un oggetto di legno o di metallo non indossato né impugnato che resta a contatto con la melma per 1 round completo ottiene 1 livello di danneggiamento, senza Tiro Salvezza.",
+   "Stritolare: quando afferra con successo un nemico, infligge automaticamente 1d6 danni contundenti + metà del bonus di Forza, più 1d6 danni da acido.",
+   "Trasparente: serve una prova di Percezione con CD 15 per notare la melma grigia.",
+   "Immunità: freddo, fuoco."
+  ],
+  "avanzamento": {
+   "livello": null,
+   "speciali": []
+  },
+  "talento": "compagno_melma",
+  "disponibile": 10,
+  "requisitiAgg": null,
+  "padronanza": null,
+  "id": "melma_grigia"
+ },
+ {
+  "nome": "Protoplasma nero",
+  "categoria": "melma",
+  "tipi": [],
+  "rarita": "raro",
+  "esclusivo": null,
+  "habitat": "ambienti sotterranei (caldi, freddi o temperati)",
+  "taglia": "enorme",
+  "velocita": {
+   "terra": 6.0,
+   "scalare": 6.0
+  },
+  "ca_nat": 7,
+  "attacchi_testo": "Schianto (2d6 più 2d6 danni da acido, Afferrare e Stritolare)",
+  "attacchi": [
+   [
+    {
+     "n": 1,
+     "nome": "Schianto",
+     "dado": "2d6",
+     "nota": null,
+     "extra": "2d6 danni da acido, Afferrare e Stritolare",
+     "secondario": false
+    }
+   ]
+  ],
+  "altro": [],
+  "sensi": "Vista cieca 18 m",
+  "car": {
+   "For": 16,
+   "Des": 1,
+   "Cos": 16,
+   "Int": null,
+   "Sag": 1,
+   "Car": 1
+  },
+  "speciali": [
+   "Acido: dissolve rapidamente i materiali organici e i metalli, ma non la pietra. Quando il protoplasma nero stritola una creatura, l’armatura, lo scudo o gli abiti di quella creatura sono corrosi; un’arma di legno o di metallo che colpisce il protoplasma nero è corrosa (vedi Acido e oggetti). Un oggetto di legno o di metallo non indossato né impugnato che resta a contatto con il protoplasma per 1 round completo ottiene 1 livello di danneggiamento, senza Tiro Salvezza.",
+   "Corrosione: una creatura stritolata dal protoplasma nero subisce −4 ai Tiri Salvezza su Riflessi per proteggere armatura, scudo e abiti dall’acido.",
+   "Dividersi: le armi taglienti e perforanti lo dividono (vedi Dividersi), gli attacchi di elettricità no: le parti diventano di taglia grande (Schianto 1d8) e poi media (Schianto 1d6).",
+   "Stritolare: quando afferra con successo un nemico, infligge automaticamente 2d6 danni contundenti + metà del bonus di Forza, più 2d6 danni da acido.",
+   "Ventosa: mentre scala può aderire senza fatica alle superfici capovolte; +10 DMC contro Spingere."
+  ],
+  "avanzamento": {
+   "livello": null,
+   "speciali": []
+  },
+  "talento": "compagno_melma",
+  "disponibile": 13,
+  "requisitiAgg": null,
+  "padronanza": null,
+  "id": "protoplasma_nero"
  }
 ]

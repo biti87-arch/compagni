@@ -1,4 +1,6 @@
-# App COMPAGNI E CAVALCATURE — DESIGN DOC v2
+# App COMPAGNI E CAVALCATURE — DESIGN DOC v3
+
+v3 (30/11/2026): **talenti di «Compagni e cavalcature»** del Vol. 5 3.0.2, **cavalcature mostruose e melme** del Bestiario dei compagni naturali v2.6, Vol. 2 2.5.22 (sezione «TALENTI DEI COMPAGNI E CREATURE NUOVE», decisioni A–Z). Il resto della v2 vale dove la v3 non lo cambia.
 
 v2 (30/11/2026): riallineamento al **Vol. 5 – Libro dei Talenti 3.0**, al **Bestiario dei compagni naturali v2.5.1** e al **Vol. 2 – Classi 2.5.21** (sezione «RIALLINEAMENTO AL VOL. 5»). Il resto della v1 vale dove la v2 non lo cambia.
 
@@ -21,6 +23,9 @@ Repo: `biti87-arch/compagni` · Piattaforme: HTML → Android (APK) → Windows 
 | Interfaccia HTML (mobile-first) | ✅ v1 da provare (Padrone, Bestiario, Compagno, In gioco) |
 | Build Android + Windows | ✅ configurati (Capacitor, Electron, workflow GitHub); prima release al push del 27/09/2026 |
 | Riallineamento Vol. 5 3.0, Bestiario v2.5.1, Vol. 2 2.5.21 (v2) | ✅ 30/11/2026 (decisioni di Massy del 30/11) |
+| Talenti di «Compagni e cavalcature», cavalcature mostruose e melme: decisioni A–Z (v3) | ✅ confermate 30/11/2026 |
+| Parser, motore (`motore.js` + `test_motore.js`), template, build (v3) | ✅ 30/11/2026 (97.826 calcoli e 63 casi senza errori; motore identico alla v2 su 21.715 combinazioni senza talenti nuovi, salvo l'avviso della bardatura dei vegetali, tolto) |
+| Prova di Massy e rilascio (v3) | ✅ 30/11/2026 |
 
 ## FONTI DATI
 
@@ -138,3 +143,45 @@ Decisioni di Massy del 30/11/2026 (chat della Fase 5 del Vol. 5, app Compagni e 
 
 **Fonti** (`fonti.json`, Vol. 2 2.5.21, 33 fonti): nuova **Guardia nera — Cavaliere nero** (campo nuovo `ordinanzaNomi`: elenco delle cavalcature d'ordinanza della fonte, qui senza delfino; il motore usa quello generale se manca); Cavalcaonde con Addestratore; nota del Cacciatore bataar sui talenti selvatici; le altre 30 confermate.
 - Segnalato, non deciso: gli archetipi ambientali del Ranger danno Addestratore con ambienti che il Vol. 5 non ha («ambienti freddi o montani», «zone brulle, pianure e montagne calde», «zone costiere e oceani»): punto aperto del Vol. 2; nell'app conta solo la nota.
+
+## TALENTI DEI COMPAGNI E CREATURE NUOVE (v3, 30/11/2026)
+
+Decisioni di Massy del 30/11/2026 (ultima chat della Fase 5 del Vol. 5). Fonti: Vol. 5 – Libro dei Talenti 3.0.2 (sezione «Talenti dei Compagni e delle cavalcature»: Addestratore + 30), Bestiario dei compagni naturali v2.6 (design `Bestiario_v2.6_design_v1.md`, regole R1–R11 delle melme), Vol. 2 – Classi 2.5.22 (evoluzioni da 1 punto del Convocatore, Aspetto animale del Custode del serraglio). Analisi: `Talenti_CC_analisi.md` (Collana/Output/Bestiario_2.6_Vol5_3.0.2/).
+
+### Talenti (A–Q)
+
+| # | Decisione |
+|---|---|
+| A | `talenti.json` → `padrone`: le 31 voci della sezione, più Richiamo naturale, **Cavaliere dell'ippogrifo** (talenti del Ranger) e **Cavalcatura ridotta** (talento di combattimento). Riquadro nuovo del Padrone: 27 voci della sezione (senza i 3 dei famigli) + Cavaliere dell'ippogrifo + Cavalcatura ridotta |
+| B | Requisiti controllabili come avvisi (non bloccanti); gli altri scritti accanto, «da verificare» |
+| C | Talenti che allargano il Bestiario (valgono per tutte le fonti attive; la scheda della creatura dice quale talento la ammette): **Cavalcabestie** animali, parassiti e vegetali non esclusivi (non bestie magiche né melme), avviso sotto il 7° del personaggio; **Compagno parassita** parassiti non esclusivi, solo fonti di compagno; **Cavaliere di lupi** «Cane di grossa taglia, Lupo, Iena» per le fonti di cavalcatura, requisito liv. eff. 7° o il talento Cavalcatura ridotta; **Cavalcatura mostruosa** Grifone, Ippocampo, Ippogrifo, Worg, requisito liv. eff. 4°; **Cavaliere dell'ippogrifo** Ippogrifo con una fonte Legame del cacciatore attiva (liv. eff. = ranger −3, come la fonte); **Compagno melma** le 4 melme dal loro livello (R1) |
+| D | **Signore della Caccia**: liv. eff. +1 **dopo** Ottimo compagno, massimo 20, solo per il tipo scelto (Cane = «Cane» e «Cane di grossa taglia, Lupo, Iena»; Cavallo = «Cavallo, Zebra» e «Pony»; Felino piccolo; Uccello rapace = i due rapaci); +2 del padrone come testo |
+| E | **Bestia totemica**: 12 aspetti, soglie 8 DV e 15 DV; calcolati Falco (Percezione +4/+6), Gatto (Schivare), Ghepardo (+3/+6 m su terreno, non con bardatura pesante), Lince (Des +2/+4), Lupo (Fiuto), Orso (Cos +2/+4), Pipistrello (Scurovisione 18 m, Percezione cieca 3 m dai 15 DV), Rospo (Nuotare e Acrobazia +4/+6), Scimmia (Scalare +4/+6), Topo (Furtività +4/+6), Toro (For +2/+4); Serpente come testo; con il Custode del serraglio fra le fonti: «stesso aspetto: non si cumula» |
+| F | **Compagno celestiale**: tipo bestia magica, Scurovisione 18 m, RE 5 acido, freddo, elettricità (5 DV: 10 e RD 5/male; 11 DV: 15 e RD 10/male); con il Destriero divino vale il valore più alto per ogni energia e per la RD |
+| G | **Compagno vampirico**: tipo non morto, cura rapida 5 (tasto in In gioco); requisito: una fonte di 10° livello |
+| H | **Compagno evoluto**: menu delle 32 evoluzioni da 1 punto (34 del Vol. 2 meno Cavalcatura e Portata), più volte; calcolate Addestrato, Apparato natatorio, Armatura naturale migliorata, Danno naturale migliorato, Scalare, Tiri Salvezza migliorati, Bonus ai Tiri Salvezza, Resistenza, Fiuto, Morso, Pungiglione, Schianto, Tentacolo, Artigli, Colpo di coda (dado del Vol. 2 alla taglia del compagno); le altre testo; «livello di convocatore» = liv. eff. del compagno; requisiti di forma solo mostrati |
+| I | **Falconeria**: scelta fra i tre bonus, calcolata; avviso se non è un rapace |
+| J | **Padronanza della cavalcatura mostruosa**: col talento e liv. eff. ≥ 7; Ippocampo Nuotare +6 m e Colpo di coda calcolato, Worg ululato con la CD calcolata, Grifone e Ippogrifo testo |
+| K | Talenti di **squadra** (Durata condivisa, Fiancheggiare in branco, Guarigione condivisa, Stile del cacciatore in coppia): spunta del padrone + «anche il compagno», che occupa un posto fra i talenti del compagno salvo quando la fonte lo dà gratis; requisiti del compagno come avvisi (Stile: Int 1–3 ammessa); effetti in In gioco solo con entrambe le spunte |
+| L | Guarigione condivisa: in In gioco cure divise a metà |
+| M | Talenti solo testo (Bestia prepotente, Capo eroico, Cavallo addestrato dalle tribù, Legame magico a distanza, Preda condivisa, Spirito animale, Spugna magica, Stile del maestro delle bestie, Tattiche del branco, Volto amico, +2 del Cavaliere dell'ippogrifo): riquadro «Dai talenti del padrone» e azioni in In gioco; avvisi dove si possono dare |
+| N | Fuori: famigli (Consegna speciale, Famiglio evoluto, Famiglio senza restrizioni); Legame del cacciatore migliorato solo nella lista |
+| O | Fuori anche i rimandi della tabella ad altre sezioni (Coordinazione e Ritirata del cacciatore in coppia, Muori per il tuo padrone) |
+| P | Dati salvati: campo nuovo `talentiPadrone` (`[{id, scelta, compagno}]`) aggiunto da `fill()`; chiave `compagni-cavalcature-v1` invariata, niente migrazione |
+| Q | Vol. 5: Bestia prepotente, non è chiaro se il talento sia del padrone o del compagno (nell'app: del padrone). «Cavalcatura ridotta» è il talento di combattimento del Vol. 5 (cavalcare creature della propria taglia): è del padrone; con il talento il controllo della taglia accetta una cavalcatura della stessa taglia (Massy, 30/11) |
+
+### Creature nuove, motore, pipeline (R–Z)
+
+| # | Decisione |
+|---|---|
+| R | `parse_bestiario.py`: categorie `bestia magica` («Elenco delle cavalcature mostruose») e `melma` («Elenco delle melme»); campi `disponibile`, `requisitiAgg`, `padronanza` ({livello, testo}), `talento` (id del talento che la ammette); Int «—» → null |
+| S | **Cavalcature mostruose**: avanzamento normale (Grifone 7°, le altre 4°); requisiti aggiuntivi (Grifone, Worg) come avviso «da verificare»; nota sul Volo (fino al 17° del personaggio massimo 1 m da terra); raro, acquisto e ritrovamento come gli altri |
+| T | **Melme**: R1 sotto il livello d'ingresso grigia nel Bestiario e avviso; R2 niente avanzamento né scelta +2 Des/+2 Cos; R3 0 punti abilità, 0 talenti, **niente Multiattacco del 9°**, Vista cieca nei sensi, tratti e immunità nelle Difese, avviso se un talento di squadra è messo anche al compagno; R4 CD con la formula; R5 nota sugli ordini semplici; R6 niente Cavalcatura, Bardatura e scelta della bardatura; R7 niente acquisto (solo ritrovamento); R9 e R11 nei dati, i test controllano CA e PF ai livelli d'ingresso (Cubo 13/63, Melma grigia 14/93, Gelatina ocra 14/75, Protoplasma 16/91); R10 riga «Acido sugli oggetti: Riflessi CD X» (Cos); Corrosione come testo |
+| U | **Dividersi** (R8; Gelatina ocra, Protoplasma nero) in In gioco: contatori Fatica/Ferita per parte con Danni e Cure; «Dividersi» su una parte (metà Fatica e metà Ferita attuali per difetto, una taglia in meno: dado dello Schianto, modificatori di taglia a colpire e CA, BMC/DMC; 2d4 → 1d6 → 1d4, 2d6 → 1d8 → 1d6), disattivato con 4 parti o con una parte da 10 PF o meno; parte sotto zero di Ferita = uccisa (barrata); «Ricompatta» = somma di Fatica e Ferita delle parti vive; Rifiatare e riposo disattivati finché è divisa; stato in `S.parti` (`[{fat, fer, passi}]`) |
+| V | In gioco: cura rapida 5, cure divise, azioni e note dei talenti, ululato del Worg con la CD |
+| W | **Motore** in `sorgenti/motore.js` (segnaposto `__MOTORE__`, stato e dati come argomenti, `module.exports`); `test_motore.js`: fonti × livelli 1–20 × creature ammesse senza eccezioni né NaN, talenti calcolati, melme ai livelli d'ingresso, Dividersi e Ricompatta; stampa solo errori e conteggi |
+| X | **Pipeline**: in `sorgenti/docx/` Bestiario v2.6, Vol. 5 3.0.2, Vol. 2 2.5.22 (via Bestiario v2.5.1 e Vol. 5 3.0.1); `parse_talenti.py` sezione completa + Richiamo naturale, Cavaliere dell'ippogrifo, Cavalcatura ridotta; `parse_evoluzioni.py` (nuovo) → `vol2.json` (testi delle 32 evoluzioni e dei 12 aspetti; i numeri nel motore); `fonti.json` Cavalcaonde «Addestratore (acque)» e nota sul Vol. 2 2.5.22; `build.py` con `__MOTORE__` e `__VOL2__` e `<\/` nei dati |
+| Y | Interfaccia: filtro di categoria del Bestiario con bestia magica e melma; nel Compagno l'origine dei valori («Des 17 (+2 Bestia totemica)»); riquadro nuovo del Padrone sotto Addestratore e Richiamo naturale |
+| Z | Questo design doc (v3) nel repo al posto della v2 e nel progetto `claude/` |
+
+Note di implementazione (v3): la nota «fino al 17° livello del personaggio vola al massimo a 1 m da terra» compare su tutte le creature che volano (regola del Vol. 1, Volare); `render()` chiude il campo attivo prima di rifare la pagina (un livello appena scritto non dà più errori); la versione web di `build.py` è un documento completo con i font di Google.
