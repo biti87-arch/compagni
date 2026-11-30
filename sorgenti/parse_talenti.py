@@ -1,4 +1,4 @@
-"""Talenti per l'app dal Vol. 5 – Libro dei Talenti 3.0 (.docx in sorgenti/docx/).
+"""Talenti per l'app dal Vol. 5 – Libro dei Talenti 3.0.1 (.docx in sorgenti/docx/).
 Uso: python3 sorgenti/parse_talenti.py [percorso_docx]  →  sorgenti/talenti.json
 - selvatici: la sezione «Talenti Selvatici» (Cap. 5);
 - padrone: Addestratore (Talenti dei Compagni e delle cavalcature) e Richiamo naturale (Talenti del Druido).
@@ -11,8 +11,7 @@ DOCX = sys.argv[1] if len(sys.argv) > 1 else sorted(glob.glob(os.path.join(R, 'd
 
 # (nome, campo, testo da togliere o sostituire, nuovo testo): decisioni non ancora nel Vol. 5
 CORREZIONI = [
-    # «Legame speciale» era il nome del Vol. 5 2.5 per Ottimo compagno: la frase confronta il talento con sé stesso
-    ('Ottimo compagno', 'testo', ' Gli effetti di Ottimo compagno e del talento selvatico Legame speciale non si cumulano tra loro.', ''),
+    # vuoto dal Vol. 5 3.0.1 (frase di Ottimo compagno tolta nel manuale)
 ]
 
 
