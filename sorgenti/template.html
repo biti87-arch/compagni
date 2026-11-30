@@ -187,21 +187,26 @@ const BARD={
   maglia:{nome:'Rete di maglia e piastroni',ca:6,des:3,pen:-3,med:true}};
 const ABIL=[['Acrobazia','Des'],['Artista della Fuga','Des'],['Furtività','Des'],['Intimidire','Car'],['Nuotare','For'],['Percezione','Sag'],['Scalare','For'],['Sopravvivenza','Sag'],['Volare','Des']];
 const GENERICI=[
-  {id:'arma_accurata',nome:'Arma Accurata',testo:'Usa il bonus di Destrezza al posto della Forza ai tiri per colpire con le armi naturali.'},
-  {id:'arma_focalizzata',nome:'Arma Focalizzata',testo:'+1 ai tiri per colpire con l\'attacco naturale scelto.',sceltaAttacco:true},
+  {id:'arma_accurata',nome:'Arma accurata',testo:'Usa il bonus di Destrezza al posto della Forza ai tiri per colpire con le armi naturali.'},
+  {id:'arma_focalizzata',nome:'Arma focalizzata',testo:'+1 ai tiri per colpire con l\'attacco naturale scelto.',sceltaAttacco:true},
   {id:'robustezza',nome:'Robustezza',testo:'+3 PF, +1 PF per DV oltre il 3°.'},
   {id:'schivare',nome:'Schivare',testo:'+1 di schivare alla CA.'},
-  {id:'iniziativa',nome:'Iniziativa Migliorata',testo:'+4 all\'iniziativa.'},
-  {id:'riflessi',nome:'Riflessi Fulminei',testo:'+2 ai TS su Riflessi.'},
-  {id:'tempra',nome:'Tempra Possente',testo:'+2 ai TS su Tempra.'},
-  {id:'volonta',nome:'Volontà di Ferro',testo:'+2 ai TS su Volontà.'},
-  {id:'attacco_poderoso',nome:'Attacco Poderoso',testo:'Penalità ai tiri per colpire in cambio di danni extra.'}];
+  {id:'iniziativa',nome:'Iniziativa migliorata',testo:'+4 all\'iniziativa.'},
+  {id:'riflessi',nome:'Riflessi fulminei',testo:'+2 ai TS su Riflessi.'},
+  {id:'tempra',nome:'Tempra possente',testo:'+2 ai TS su Tempra.'},
+  {id:'volonta',nome:'Volontà di ferro',testo:'+2 ai TS su Volontà.'},
+  {id:'attacco_poderoso',nome:'Attacco poderoso',testo:'Penalità ai tiri per colpire in cambio di danni extra.'}];
 const GEN=Object.fromEntries(GENERICI.map(g=>[g.id,g]));
 const INSEDIAMENTI=[['Piccolo insediamento','uno comune'],['Borgo','due comuni'],['Villaggio','due comuni e uno non comune'],['Piccolo paese','tre comuni e uno non comune'],['Grande paese','quattro comuni e due non comuni'],['Piccola città','quattro comuni e tre non comuni'],['Grande città','quattro comuni, tre non comuni e uno raro'],['Capitale o metropoli','quattro comuni, tre non comuni e due rari']];
 const RIT={'comune':[75,95,25],'non comune':[50,75,50],'raro':[15,25,100]};
 
+/* ---------- tema ---------- */
+function tema(){try{return localStorage.getItem('compagni-cavalcature-tema')||'';}catch(e){return '';}}
+function applicaTema(t){if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme');}
+applicaTema(tema());
+
 /* ---------- stato ---------- */
-const DEFAULT={esempio:true,nome:'Esempio — Mirel, druida',taglia:'media',fonti:[{id:'druido',liv:6,simbiosi:false}],livPg:'',ottimo:false,
+const DEFAULT={esempio:true,nome:'Esempio — Mirel, druida',taglia:'media',fonti:[{id:'druido',liv:6,simbiosi:false}],livPg:'',
   creatura:'cane_di_grossa_taglia',sceltaAv:'creatura',aumenti:['For','For','For'],richiamo:'',trovatoAmbiente:false,
   talenti:[{id:'intercettare_pericolo'},{id:'schivare'},{id:'attacco_naturale_migliorato',att:'Morso'}],liberi:'',gradi:{'Percezione':3,'Furtività':2,'Sopravvivenza':1},
   bard:'imbottita',potBard:0,effetti:[{id:'e1',nome:'Amuleto dell\'armatura naturale +1',perm:true,attivo:true,ca:1,caImpr:1,_v2:true},{id:'e2',nome:'Esempio: aumento di taglia',perm:false,attivo:false,taglia:1,carT:{For:2,Des:-2}}],pfManuali:'',danni:{fatica:0,ferita:0},riservaUsata:0,ultimo:'',tab:'compagno',filtri:{q:'',cat:'',rar:'',tipo:'',solo:true},insed:4};
@@ -212,8 +217,24 @@ function loadG(){
   const id='p'+Date.now();return {attivo:id,dati:{[id]:JSON.parse(JSON.stringify(DEFAULT))}};
 }
 function save(){G.dati[G.attivo]=S;try{localStorage.setItem('compagni-cavalcature-v1',JSON.stringify(G));}catch(e){}}
-function fill(s){for(const k in DEFAULT)if(s[k]===undefined)s[k]=JSON.parse(JSON.stringify(DEFAULT[k]));migraEffetti(s);return s;}
-fill(S);
+function fill(s){migraTalenti(s);for(const k in DEFAULT)if(s[k]===undefined)s[k]=JSON.parse(JSON.stringify(DEFAULT[k]));migraEffetti(s);return s;}
+/* Vol. 5 – Libro dei Talenti 3.0: Legame speciale → Ottimo compagno (talento selvatico, non più del padrone);
+   Dirompente e Addestramento nelle bardature leggere non sono più talenti selvatici. */
+const TAL_RINOMINATI={legame_speciale:'ottimo_compagno'};
+const TAL_TOLTI={dirompente:'Dirompente non è più un talento selvatico (nel Vol. 5 è un talento di combattimento del Guerriero): tolto dai talenti del compagno.',
+  addestramento_nelle_bardature_leggere:'Addestramento nelle bardature leggere non è più un talento selvatico: resta talento bonus del privilegio Bardatura. Tolto dai talenti scelti (il posto si libera).'};
+function migraTalenti(s){
+  const avv=[];
+  s.talenti=(s.talenti||[]).map(t=>TAL_RINOMINATI[t.id]?Object.assign({},t,{id:TAL_RINOMINATI[t.id]}):t)
+    .filter(t=>{if(TAL_TOLTI[t.id]){avv.push(TAL_TOLTI[t.id]);return false;}return true;});
+  if('ottimo' in s){
+    if(s.ottimo&&!s.talenti.some(t=>t.id==='ottimo_compagno')){s.talenti.push({id:'ottimo_compagno'});avv.push('Ottimo compagno nel Vol. 5 è un talento selvatico del compagno, non del padrone: aggiunto ai talenti del compagno.');}
+    delete s.ottimo;
+  }
+  if(avv.length)s.avvisiMigrazione=(s.avvisiMigrazione||[]).concat(avv);
+}
+for(const k in G.dati)fill(G.dati[k]);
+save();
 
 /* ---------- fonti e livello effettivo ---------- */
 function statoFonti(){
@@ -234,7 +255,7 @@ function livelloEff(){
   if(!attive.length)return {E:ordinanza.length?1:0,base:0,ordinanza:ordinanza.length>0,attive,ord:ordinanza};
   const base=attive.reduce((a,s)=>a+s.e,0);
   let E=base;
-  if(S.ottimo||haTalento('legame_speciale'))E=Math.max(base,Math.min(base+4,livPersonaggio()));
+  if(haTalento('ottimo_compagno'))E=Math.max(base,Math.min(base+4,livPersonaggio()));
   return {E:Math.min(20,Math.max(1,E)),base,ordinanza:false,attive,ord:ordinanza};
 }
 function ammessoDa(b,X){
@@ -249,7 +270,7 @@ function ammessoDa(b,X){
 }
 function ammesso(b){
   const le=livelloEff();
-  if(le.ordinanza)return FD.ordinanza.includes(b.nome);
+  if(le.ordinanza)return le.ord.some(o=>(o.X.ordinanzaNomi||FD.ordinanza).includes(b.nome));
   if(!le.attive.length)return false;
   return le.attive.every(s=>ammessoDa(b,s.X));
 }
@@ -274,8 +295,10 @@ function requisiti(t,c){
   if(/Taglia enorme o superiore/.test(r)&&TAGLIE.indexOf(c.taglia)<6)out.push('taglia enorme');
   if((m=r.match(/Personaggio di (\d+)° livello/))&&livPersonaggio()<+m[1])out.push('personaggio di '+m[1]+'° livello');
   if((m=r.match(/Forza (\d+)/))&&c.car.For<+m[1])out.push('Forza '+m[1]);
-  if(/Privilegio di classe Devozione/.test(r)&&c.E<6)out.push('Devozione (6°)');
-  if(/Privilegio di classe Eludere/.test(r)&&c.E<3)out.push('Eludere (3°)');
+  if((m=r.match(/Costituzione (\d+)/))&&c.car.Cos<+m[1])out.push('Costituzione '+m[1]);
+  if(/(^|; ?)Armatura naturale[;.]/.test(r)&&!(c.nat-S.talenti.filter(t=>t.id==='armatura_naturale_migliorata').length>0))out.push('armatura naturale');
+  if(/(Privilegio di classe )?Devozione( \(capacità|\.|$)/.test(r)&&c.E<6)out.push('Devozione (6°)');
+  if(/(Privilegio di classe )?Eludere( \(capacità|\.|$)/.test(r)&&c.E<3)out.push('Eludere (3°)');
   if(/Tre o più attacchi naturali/.test(r)&&c.nAtt<3)out.push('tre attacchi naturali');
   if(/non acquatico/.test(r)&&c.b.tipi.includes('acquatico'))out.push('non acquatico');
   if(/tipo animale o parassita/.test(r)&&c.b.categoria==='vegetale')out.push('animale o parassita');
@@ -338,6 +361,7 @@ function calcola(){
   const bdEff=bardOk?bd:BARD[''];
   const desCA=Math.min(M.Des,bdEff.des);
   const schiv=haTalento('schivare')?1:0;
+  can+=S.talenti.filter(t=>t.id==='armatura_naturale_migliorata').length;
   const nat=can+row.an;
   const potB=bdEff.ca?(+S.potBard||0):0;
   const CA=10+desCA+tm[0]+nat+bdEff.ca+potB+schiv+effSomma('ca');
@@ -345,7 +369,7 @@ function calcola(){
   const impreparato=10+Math.min(0,desCA)+tm[0]+nat+bdEff.ca+potB+effSomma('caImpr');
   // TS
   let bonusTS=0;for(const s of le.attive)bonusTS+=s.X.bonusTS||0;
-  if(S.trovatoAmbiente&&le.attive.some(s=>s.X.addestratore))bonusTS+=1;
+  if(S.trovatoAmbiente)bonusTS+=1;
   const prim=nm&&nm.L>=14?3:0;
   const ts={T:row.t+M.Cos+bonusTS+prim+(haTalento('tempra')?2:0)+effSomma('T'),R:row.r+M.Des+bonusTS+prim+(haTalento('riflessi')?2:0)+effSomma('R'),V:row.v+M.Sag+bonusTS+(haTalento('volonta')?2:0)+effSomma('V')};
   const devo=E>=6?(nm&&nm.L>=14?6:4):0;
@@ -420,6 +444,7 @@ function calcola(){
   if(speso>punti)warn.push('Gradi di abilità assegnati: '+speso+' su '+punti+'.');
   const nTal=S.talenti.length, maxTal=row.tal;
   if(nTal>maxTal)warn.push('Talenti scelti: '+nTal+' su '+maxTal+'.');
+  if(haTalento('ottimo_compagno')&&!le.ordinanza&&!(+S.livPg>0)&&Math.min(le.base+4,livPersonaggio())-le.base<4)warn.push('Ottimo compagno vale fino al livello del personaggio: indica il livello totale (tutte le classi) nella scheda Padrone.');
   return {E,le,b,row,taglia,can,nat,car,M,tm,pf,pfAuto,fatica,ferita,falc:!!falc,CA,contatto,impreparato,ts,devo,gruppi,nAtt,bmc,dmc,vel:velE,punti,speso,abil,priv,extra,note,spec:specCD,altri,warn,bd:bdEff,bardOk,maxTal,iniz:M.Des+(haTalento('iniziativa')?4:0)+effSomma('iniz'),avOn,dv,bab:row.bab,tagliaNat,spazio:SPAZIO[taglia]||'',nEff:effAttivi().length};
 }
 
@@ -439,6 +464,22 @@ function header(){
 function render(){
   header();
   ({padrone:rPadrone,bestiario:rBestiario,compagno:rCompagno,gioco:rGioco}[S.tab]||rPadrone)();
+  avvisiVol5();
+}
+/* Ottimo compagno: +4 al livello effettivo, fino al livello del personaggio (tutte le classi, anche quelle senza compagno) */
+function notaOttimo(le){
+  if(!haTalento('ottimo_compagno'))return '<p class="note">Ottimo compagno (+4 al livello effettivo, fino al livello del personaggio) è un talento selvatico: si sceglie fra i talenti del compagno.</p>';
+  const lp=livPersonaggio(), cresce=Math.max(0,Math.min(le.base+4,lp)-le.base);
+  let h='<p class="note"><b>Ottimo compagno</b>: livello effettivo '+le.base+' + '+cresce+' = '+(le.base+cresce)+' (massimo il livello del personaggio, '+lp+').</p>';
+  if(cresce<4&&!(+S.livPg>0))h+='<p class="note warnT">Il livello del personaggio non è indicato e vale la somma delle fonti ('+lp+'): se hai livelli in altre classi (es. Barbaro 4 / Druido 4), scrivi il livello totale in «Livello del personaggio».</p>';
+  return h;
+}
+function avvisiVol5(){
+  const a=S.avvisiMigrazione||[];if(!a.length)return;
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML='<h2>Talenti aggiornati al Vol. 5</h2>'+a.map(x=>'<p class="txt">'+esc(x)+'</p>').join('')+'<button class="btn sm" id="okMig">Ho capito</button>';
+  (main.querySelector('section')||main).prepend(d);
+  bind('okMig','click',()=>{delete S.avvisiMigrazione;save();render();});
 }
 function bind(id,ev,fn){const e=document.getElementById(id);if(e)e.addEventListener(ev,fn);}
 
@@ -450,7 +491,7 @@ function rPadrone(){
   h+='<div class="card"><h2>Personaggio</h2><div class="grid">'+
     '<div class="field" style="grid-column:1/-1"><label class="label" for="f-nome">Nome</label><input id="f-nome" value="'+esc(S.nome)+'"></div>'+
     '<div class="field"><label class="label" for="f-tg">Taglia del padrone</label><select id="f-tg">'+['piccola','media'].map(t=>'<option'+(S.taglia===t?' selected':'')+'>'+t+'</option>').join('')+'</select></div>'+
-    '<div class="field"><label class="label" for="f-lpg">Livello del personaggio</label><input id="f-lpg" type="number" min="1" max="20" placeholder="'+livPersonaggio()+'" value="'+esc(S.livPg)+'"></div>'+
+    '<div class="field"><label class="label" for="f-lpg">Livello del personaggio (tutte le classi)</label><input id="f-lpg" type="number" min="1" max="20" placeholder="'+livPersonaggio()+'" value="'+esc(S.livPg)+'"></div>'+
     '</div><div class="row" style="margin-top:10px"><button class="btn sm" id="dup">Duplica</button><button class="btn sm danger" id="del">Elimina</button></div></div>';
   h+='<div class="card"><h2>Fonti del compagno</h2><p class="note">Aggiungi ogni classe o archetipo che ti dà un compagno o una cavalcatura. I livelli effettivi si sommano e la creatura deve essere ammessa da tutte le fonti.</p><div class="list">';
   S.fonti.forEach((f,i)=>{
@@ -462,19 +503,23 @@ function rPadrone(){
       (X.simbiosi!=null?'<label class="check" style="grid-column:1/-1"><input type="checkbox" data-sim="'+i+'"'+(f.simbiosi?' checked':'')+'><span>Simbiosi (Druido, Ranger o Cavalcare 5 gradi): livello −1 anziché −3</span></label>':'')+'</div>';
   });
   h+='</div><button class="btn pri" id="addSrc" style="margin-top:10px">Aggiungi fonte</button></div>';
+  const addDa=le.attive.find(s=>s.X.addestratore), ricDa=le.attive.find(s=>s.X.richiamo);
   h+='<div class="card"><h2>Talenti del padrone</h2><div class="list">'+
-    '<label class="check"><input type="checkbox" id="f-ott"'+(S.ottimo?' checked':'')+'><span><b>Ottimo Compagno</b>: il compagno conta come di 4 livelli superiore, fino al livello del personaggio. Non si cumula con Legame speciale.</span></label>'+
-    '<div class="field"><label class="label" for="f-ric">Richiamo naturale: compagno trovato in natura con +2 a</label><select id="f-ric"><option value="">— nessuno —</option>'+CAR.map(k=>'<option value="'+k+'"'+(S.richiamo===k?' selected':'')+'>'+CAR_N[k]+'</option>').join('')+'</select></div>'+
-    '<label class="check"><input type="checkbox" id="f-amb"'+(S.trovatoAmbiente?' checked':'')+'><span><b>Addestratore</b>: compagno trovato in natura nel tuo ambiente (+1 ai Tiri Salvezza)'+(le.attive.some(s=>s.X.addestratore)?'':' — <span class="note">vale solo con un archetipo che dà Addestratore</span>')+'</span></label>'+
+    '<div class="field"><label class="label" for="f-ric">Richiamo naturale'+(ricDa?' ('+esc(ricDa.X.richiamo)+', dato da '+esc(ricDa.X.nome)+')':'')+': compagno trovato in natura con +2 a</label><select id="f-ric"><option value="">— nessuno —</option>'+CAR.map(k=>'<option value="'+k+'"'+(S.richiamo===k?' selected':'')+'>'+CAR_N[k]+'</option>').join('')+'</select></div>'+
+    '<label class="check"><input type="checkbox" id="f-amb"'+(S.trovatoAmbiente?' checked':'')+'><span><b>Addestratore</b>: compagno trovato in natura nel tuo ambiente (+1 ai Tiri Salvezza)'+(addDa?' — <span class="note">dato da '+esc(addDa.X.nome)+'</span>':'')+'</span></label>'+
+    (S.richiamo&&S.trovatoAmbiente&&!ricDa&&!addDa?'<p class="note warnT">Addestratore e Richiamo naturale non si possono scegliere entrambi (Vol. 5), salvo quando uno dei due viene da un privilegio.</p>':'')+
+    notaOttimo(le)+
     '</div></div>';
   h+='<div class="stats"><div class="stat"><span class="label">Somma fonti</span><b>'+le.base+'</b></div><div class="stat"><span class="label">Livello effettivo</span><b>'+(le.ordinanza?'ord.':le.E||'—')+'</b></div><div class="stat"><span class="label">Personaggio</span><b>'+livPersonaggio()+'</b></div></div>';
+  h+='<div class="card"><h2>Aspetto</h2><div class="field"><label class="label" for="f-tema">Tema</label><select id="f-tema">'+
+    [['','Automatico (come il dispositivo)'],['light','Chiaro'],['dark','Scuro']].map(([v,n])=>'<option value="'+v+'"'+(tema()===v?' selected':'')+'>'+n+'</option>').join('')+'</select></div></div>';
   h+='</section>';main.innerHTML=h;
   bind('f-nome','change',e=>{S.nome=e.target.value||'Senza nome';save();pgSel();header();});
   bind('f-tg','change',e=>{S.taglia=e.target.value;save();});
   bind('f-lpg','change',e=>{S.livPg=e.target.value;save();render();});
-  bind('f-ott','change',e=>{S.ottimo=e.target.checked;save();render();});
-  bind('f-ric','change',e=>{S.richiamo=e.target.value;save();});
-  bind('f-amb','change',e=>{S.trovatoAmbiente=e.target.checked;save();});
+  bind('f-ric','change',e=>{S.richiamo=e.target.value;save();render();});
+  bind('f-tema','change',e=>{try{localStorage.setItem('compagni-cavalcature-tema',e.target.value);}catch(x){}applicaTema(e.target.value);});
+  bind('f-amb','change',e=>{S.trovatoAmbiente=e.target.checked;save();render();});
   bind('addSrc','click',()=>{S.fonti.push({id:'druido',liv:1,simbiosi:false});save();render();});
   main.querySelectorAll('[data-src]').forEach(el=>el.addEventListener('change',()=>{S.fonti[+el.dataset.src].id=el.value;save();render();}));
   main.querySelectorAll('[data-lv]').forEach(el=>el.addEventListener('change',()=>{S.fonti[+el.dataset.lv].liv=Math.max(1,Math.min(20,+el.value||1));save();render();}));
@@ -595,7 +640,7 @@ function sceltaTalento(c){
   const voci=TALENTI.selvatici.map(t=>({t,sel:true})).concat(GENERICI.map(t=>({t,sel:false})));
   let h='<div class="card"><div class="sheetHead"><h2>Aggiungi talento</h2><button class="btn sm" data-close>Chiudi</button></div><input class="search" id="tq" placeholder="Cerca…" style="margin:10px 0"><div id="tres" class="list"></div></div>';
   modal(h);
-  const multipli=['attacco_naturale_migliorato','capacita_focalizzata','grazia_selvaggia','arma_focalizzata'];
+  const multipli=['armatura_naturale_migliorata','attacco_naturale_migliorato','capacita_focalizzata','grazia_selvaggia','arma_focalizzata'];
   const lista=()=>{const q=document.getElementById('tq').value.toLowerCase();
     document.getElementById('tres').innerHTML=voci.filter(v=>!q||v.t.nome.toLowerCase().includes(q)).map(v=>{
       const gia=haTalento(v.t.id)&&!multipli.includes(v.t.id);const miss=v.sel?requisiti(v.t,{...c,b:c.b}):[];

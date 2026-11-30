@@ -1,6 +1,6 @@
 # Bestiario dei compagni naturali — sorgenti del .docx
 
-Il manuale è generato dagli stessi dati dell'app (`sorgenti/bestiario.json`).
+Il manuale v2.5 era generato dagli stessi dati dell'app (`sorgenti/bestiario.json`). **Archivio**: dalla v2.5.1 il Bestiario si corregge direttamente nel .docx con la skill collana-docx (pipeline B) e l'app lo legge da `sorgenti/docx/`; rigenerarlo da qui riporterebbe alla v2.5.
 
 ## Rigenerare
 ```bash

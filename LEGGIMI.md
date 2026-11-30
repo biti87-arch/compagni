@@ -10,13 +10,13 @@ Nella pagina **Releases** del repository:
 Le app si ricompilano da sole a ogni aggiornamento del ramo `main`.
 
 ## Come si aggiorna quando cambiano i manuali
-1. Bestiario: `python3 sorgenti/parse_bestiario.py` (dal PDF in `sorgenti/pdf/`; le correzioni ai dati vanno in `sorgenti/correzioni.json`) → `sorgenti/bestiario.json`
-2. Talenti selvatici: `python3 sorgenti/parse_talenti.py` (dal testo del Vol. 3 in `sorgenti/txt/`) → `sorgenti/talenti.json`
-3. Fonti di classe: `sorgenti/fonti.json`, scritto a mano dal Vol. 2
+1. Bestiario: `python3 sorgenti/parse_bestiario.py` (dal .docx del Bestiario in `sorgenti/docx/`, oggi la v2.5.1; le correzioni ai dati vanno in `sorgenti/correzioni.json`) → `sorgenti/bestiario.json`
+2. Talenti: `python3 sorgenti/parse_talenti.py` (dal .docx del Vol. 5 – Libro dei Talenti in `sorgenti/docx/`, oggi la 3.0: Talenti Selvatici, Addestratore, Richiamo naturale; correzioni non ancora nel manuale in `CORREZIONI`) → `sorgenti/talenti.json`
+3. Fonti di classe: `sorgenti/fonti.json`, scritto a mano dal Vol. 2 (oggi la 2.5.21: cercare «compagno animale», «opzione Compagno naturale», «cavalcatura speciale», «livello effettivo da druido»)
 4. `python3 sorgenti/build.py` → `www/index.html`
 
-Il Bestiario in .docx si genera dagli stessi dati: vedi `sorgenti/docx_bestiario/LEGGIMI.md`.
+Il generatore del Bestiario in .docx (`sorgenti/docx_bestiario/`) è fermo alla v2.5 (archivio): dalla v2.5.1 il Bestiario si corregge con la skill collana-docx e l'app lo legge dal .docx.
 Icone e splash: `python3 sorgenti/icona/genera_icone.py`.
 
 ## Decisioni di design
-Vedi `Compagni_app_design_v1.md`.
+Vedi `Compagni_app_design_v2.md`.

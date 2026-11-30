@@ -1,14 +1,15 @@
 """Estrae le schede del Bestiario dei compagni naturali in sorgenti/bestiario.json.
 
-Uso: python3 sorgenti/parse_bestiario.py [percorso_pdf]
-Il PDF è la fonte finché il Bestiario non diventa un .docx: la rarità si legge
-dal colore del nome (verde = comune, blu = non comune, arancio = raro).
+Uso: python3 sorgenti/parse_bestiario.py [percorso_docx_o_pdf]
+Fonte: il .docx del Bestiario in sorgenti/docx/ (dalla v2.5.1); il PDF resta leggibile
+(sorgenti/pdf/, v2.5). La rarità si legge dal colore del nome
+(verde = comune, blu = non comune, arancio = raro).
 Gli errori noti del manuale si correggono in correzioni.json, non nel codice."""
 import json, os, re, sys
-import pymupdf
+import glob, html, zipfile
 
 R = os.path.dirname(os.path.abspath(__file__))
-PDF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'pdf', 'Bestiario_compagni_naturali.pdf')
+PDF = sys.argv[1] if len(sys.argv) > 1 else sorted(glob.glob(os.path.join(R, 'docx', 'Bestiario_compagni_naturali*.docx')))[-1]
 
 RARITA = {0x00B050: 'comune', 0x0070C0: 'non comune', 0xC45911: 'raro'}
 TIPI = {'acquatico', 'aracnide', 'canide', 'cervide', 'dinosauro', 'domestico', 'felino',
@@ -19,8 +20,29 @@ TAGLIE = ['piccolissima', 'minuta', 'minuscola', 'piccola', 'media', 'grande', '
 CAR = [('For', 'Forza'), ('Des', 'Destrezza'), ('Cos', 'Costituzione'), ('Int', 'Int(?:elligenza)?'), ('Sag', 'Sag(?:gezza)?'), ('Car', 'Car(?:isma)?')]
 
 
+def righe_docx(path):
+    """Paragrafi del .docx (tabelle escluse): (testo, dimensione in punti, colore, grassetto_iniziale)."""
+    x = zipfile.ZipFile(path).read('word/document.xml').decode('utf8')
+    x = re.sub(r'<w:tbl>.*?</w:tbl>', '', x.split('<w:body>')[1], flags=re.S)
+    testo = lambda r: html.unescape(''.join(re.findall(r'<w:t(?: [^>]*)?>([^<]*)</w:t>', r)))
+    out = []
+    for p in re.findall(r'<w:p[ >].*?</w:p>', x, flags=re.S):
+        runs = [r for r in re.findall(r'<w:r[ >].*?</w:r>', p, flags=re.S)]
+        txt = ''.join(testo(r) for r in runs).strip()
+        if not txt:
+            continue
+        r0 = next(r for r in runs if testo(r).strip())
+        col = re.search(r'<w:color w:val="([0-9A-Fa-f]{6})"', r0)
+        sz = re.search(r'<w:sz w:val="(\d+)"', r0)
+        out.append((txt, int(sz.group(1)) / 2 if sz else 0, int(col.group(1), 16) if col else 0, '<w:b/>' in r0 or '<w:b ' in r0))
+    return out
+
+
 def righe(pdf):
     """Righe del PDF in ordine di lettura: (testo, dimensione, colore, grassetto_iniziale)."""
+    if pdf.endswith('.docx'):
+        return righe_docx(pdf)
+    import pymupdf
     out = []
     for pag in pymupdf.open(pdf):
         for b in pag.get_text('dict')['blocks']:
@@ -124,7 +146,7 @@ def main():
             sezione = SEZIONI[txt]; continue
         if sezione is None:
             continue
-        if size >= 13.5 and col in RARITA:
+        if 12.5 <= size < 17 and col in RARITA:   # nome della creatura: 14 pt nel PDF v2.5, 13 pt nel .docx v2.5.1
             cur = {'titolo': txt, 'rarita': RARITA[col], 'categoria': sezione, 'righe': []}
             schede.append(cur); continue
         if cur is not None:
@@ -143,6 +165,9 @@ def main():
             elif all(p in TIPI for p in parole):
                 tipi = parole
                 titolo = titolo.replace('(' + g + ')', '')
+        m = re.search(r'\s+—\s+solo\s+(.+)$', titolo)   # .docx v2.5.1: «Nome — solo X, archetipo del …»
+        if m:
+            esclusivo = m.group(1).strip(); titolo = titolo[:m.start()]
         nome = re.sub(r'\s+', ' ', titolo).strip()
         # ricompone le righe: campi, voci con asterisco e continuazioni
         campi, speciali_base, speciali_av, fase, ultimo = {}, [], [], 'base', None
