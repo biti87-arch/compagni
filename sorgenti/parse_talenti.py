@@ -1,4 +1,4 @@
-"""Talenti per l'app dal Vol. 5 – Libro dei Talenti 3.0.2 (.docx in sorgenti/docx/).
+"""Talenti per l'app dal Vol. 5 – Libro dei Talenti 3.0.5 (.docx in sorgenti/docx/).
 Uso: python3 sorgenti/parse_talenti.py [percorso_docx]  →  sorgenti/talenti.json
 - selvatici: la sezione «Talenti Selvatici» (Cap. 5);
 - padrone: tutta la sezione «Talenti dei Compagni e delle cavalcature» (31 voci, gruppo «cc»), più Richiamo naturale

@@ -168,7 +168,7 @@ Decisioni di Massy del 30/11/2026 (ultima chat della Fase 5 del Vol. 5). Fonti: 
 | N | Fuori: famigli (Consegna speciale, Famiglio evoluto, Famiglio senza restrizioni); Legame del cacciatore migliorato solo nella lista |
 | O | Fuori anche i rimandi della tabella ad altre sezioni (Coordinazione e Ritirata del cacciatore in coppia, Muori per il tuo padrone) |
 | P | Dati salvati: campo nuovo `talentiPadrone` (`[{id, scelta, compagno}]`) aggiunto da `fill()`; chiave `compagni-cavalcature-v1` invariata, niente migrazione |
-| Q | Vol. 5: Bestia prepotente, non è chiaro se il talento sia del padrone o del compagno (nell'app: del padrone). «Cavalcatura ridotta» è il talento di combattimento del Vol. 5 (cavalcare creature della propria taglia): è del padrone; con il talento il controllo della taglia accetta una cavalcatura della stessa taglia (Massy, 30/11) |
+| Q | Vol. 5: Bestia prepotente è del padrone, il beneficio va al compagno o alla cavalcatura (chiarito nel Vol. 5 3.0.5, 22/12/2026; testo riallineato). «Cavalcatura ridotta» è il talento di combattimento del Vol. 5 (cavalcare creature della propria taglia): è del padrone; con il talento il controllo della taglia accetta una cavalcatura della stessa taglia (Massy, 30/11) |
 
 ### Creature nuove, motore, pipeline (R–Z)
 
@@ -185,3 +185,5 @@ Decisioni di Massy del 30/11/2026 (ultima chat della Fase 5 del Vol. 5). Fonti: 
 | Z | Questo design doc (v3) nel repo al posto della v2 e nel progetto `claude/` |
 
 Note di implementazione (v3): la nota «fino al 17° livello del personaggio vola al massimo a 1 m da terra» compare su tutte le creature che volano (regola del Vol. 1, Volare); `render()` chiude il campo attivo prima di rifare la pagina (un livello appena scritto non dà più errori); la versione web di `build.py` è un documento completo con i font di Google.
+
+Aggiornamento del 22/12/2026: `sorgenti/docx/` con Vol. 5 3.0.5 e Vol. 2 2.5.24. Nei dati cambia solo il testo di Bestia prepotente; evoluzioni, aspetti e fonti sono identici.

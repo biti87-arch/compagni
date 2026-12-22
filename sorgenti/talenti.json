@@ -1,5 +1,5 @@
 {
- "fonte": "Vol. 5 - Libro dei Talenti 3.0.2",
+ "fonte": "Vol. 5 - Libro dei Talenti 3.0.5",
  "selvatici": [
   {
    "id": "addestramento_nelle_bardature_medie",
@@ -270,9 +270,9 @@
    "tipo": "",
    "descrizione": "Assaporare il sangue e la carne dei vivi rende più aggressivi e brutali.",
    "requisiti": "Intimidire 4 gradi; Privilegio di classe compagno naturale o cavalcatura speciale.",
-   "testo": "Il compagno naturale o la cavalcatura speciale può, come azione di movimento, tentare di demoralizzare un avversario usando Intimidire nello stesso round in cui lo danneggia con un attacco naturale.",
+   "testo": "Il talento è del personaggio, che deve soddisfarne i requisiti; il beneficio va al suo compagno naturale o alla sua cavalcatura speciale. Nel round in cui danneggia un avversario con un attacco naturale, la creatura può tentare di demoralizzarlo con Intimidire come azione di movimento, usando il proprio bonus.",
    "normale": "I compagni naturali e le cavalcature speciali con punteggio di Intelligenza pari o inferiore a 2 scelgono i talenti tra quelli che sono in grado fisicamente di usare; i Talenti selvatici sono pensati apposta per loro.",
-   "speciale": "Il compagno naturale può selezionare Maestria intimorente e Spezzare le difese se ne soddisfa i prerequisiti. Questo talento non permette al compagno naturale di usare Intimidire per rendere un bersaglio amichevole o per farsi aiutare da lui.",
+   "speciale": "Il compagno o la cavalcatura può scegliere, tra i propri talenti, Maestria intimorente e Spezzare le difese se ne soddisfa i requisiti, anche con Intelligenza pari o inferiore a 2. Non può usare Intimidire per rendere un bersaglio amichevole o per farsi aiutare da lui.",
    "gruppo": "cc"
   },
   {
